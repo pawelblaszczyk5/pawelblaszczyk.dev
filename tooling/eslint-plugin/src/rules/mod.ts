@@ -5,7 +5,6 @@ import { rule as enforceCommentConventions } from "#src/rules/enforce-comment-co
 import { rule as enforceInternalBoundaries } from "#src/rules/enforce-internal-boundaries.js";
 import { rule as enforceServiceMethodInstrumentation } from "#src/rules/enforce-service-method-instrumentation.js";
 import { rule as enforceSqlSchemaConventions } from "#src/rules/enforce-sql-schema-conventions.js";
-import { rule as enforceStylexProps } from "#src/rules/enforce-stylex-props.js";
 import { rule as enforceTaggedErrorMessage } from "#src/rules/enforce-tagged-error-message.js";
 import { rule as noCatchAll } from "#src/rules/no-catch-all.js";
 import { rule as noIndexFile } from "#src/rules/no-index-file.js";
@@ -23,7 +22,6 @@ export const rules = {
 	"enforce-internal-boundaries": enforceInternalBoundaries,
 	"enforce-service-method-instrumentation": enforceServiceMethodInstrumentation,
 	"enforce-sql-schema-conventions": enforceSqlSchemaConventions,
-	"enforce-stylex-props": enforceStylexProps,
 	"enforce-tagged-error-message": enforceTaggedErrorMessage,
 	"no-catch-all": noCatchAll,
 	"no-index-file": noIndexFile,

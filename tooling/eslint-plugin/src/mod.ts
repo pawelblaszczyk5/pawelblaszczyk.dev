@@ -24,7 +24,6 @@ Object.assign(plugin.configs, {
 			"internal/enforce-internal-boundaries": "error" as const,
 			"internal/enforce-service-method-instrumentation": "error" as const,
 			"internal/enforce-sql-schema-conventions": "error" as const,
-			"internal/enforce-stylex-props": "error" as const,
 			"internal/enforce-tagged-error-message": "error" as const,
 			"internal/no-catch-all": "error" as const,
 			"internal/no-index-file": "error" as const,
