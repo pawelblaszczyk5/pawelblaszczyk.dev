@@ -9,7 +9,7 @@ export class WebRpcClient extends Context.Service<WebRpcClient, RpcClient.FromGr
 	"@pawelblaszczyk.dev/web/frontend/rpc-client/WebRpcClient",
 ) {
 	static readonly layerHttp = Layer.effect(WebRpcClient, RpcClient.make(WebRpcs)).pipe(
-		Layer.provide(RpcClient.layerProtocolHttp({ url: RPC_PATH })),
+		Layer.provide(RpcClient.layerProtocolHttp({ batch: { window: "5 millis" }, url: RPC_PATH })),
 		Layer.provide(RpcSerialization.layerSchemaBinary()),
 	);
 }
