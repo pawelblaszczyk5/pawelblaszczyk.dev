@@ -1,3 +1,4 @@
+import { DevToolsVite } from "@effect/ui-devtools/node";
 import { Predicate } from "effect";
 import { plugin as effectUi } from "effect/ui/html/HtmlServerVite";
 import { defineConfig } from "vite";
@@ -24,6 +25,6 @@ export default defineConfig({
 			consumer: "server",
 		},
 	},
-	plugins: [effectUi({ entry: "/src/entry.server.ts" })],
+	plugins: [effectUi({ entry: "/src/entry.server.ts" }), DevToolsVite.plugin({ dispatch: true })],
 	server: { port: 9_300, strictPort: true },
 });

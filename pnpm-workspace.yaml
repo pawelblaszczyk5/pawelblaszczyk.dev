@@ -20,6 +20,7 @@ catalog:
   "@effect/platform-node": ^4.2.0
   "@effect/platform-node-shared": ^4.2.0
   "@effect/sql-pg": ^4.2.0
+  "@effect/ui-devtools": ^4.2.0
   "@effect/vitest": ^4.2.0
   "@hono/node-server": ^2.1.11
   "@lingui/core": ^6.12.0

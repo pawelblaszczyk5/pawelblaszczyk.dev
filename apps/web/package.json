@@ -20,6 +20,7 @@
 	},
 	"devDependencies": {
 		"@effect/tsgo": "catalog:",
+		"@effect/ui-devtools": "catalog:",
 		"@pawelblaszczyk.dev/eslint-config": "workspace:",
 		"@pawelblaszczyk.dev/typescript-config": "workspace:",
 		"@types/node": "catalog:",
