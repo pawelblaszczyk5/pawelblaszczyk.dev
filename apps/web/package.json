@@ -1,6 +1,6 @@
 {
 	"name": "@pawelblaszczyk.dev/web",
-	"description": "Personal website, server-rendered with Effect UI.",
+	"description": "Personal website",
 	"sideEffects": false,
 	"type": "module",
 	"imports": {
@@ -8,10 +8,10 @@
 	},
 	"scripts": {
 		"build": "vite build",
-		"dev": "vite dev",
+		"dev": "varlock run -- vite dev",
 		"lint": "eslint",
 		"lint:fix": "eslint --fix",
-		"preview": "NODE_ENV=production node dist/server/server.js",
+		"preview": "NODE_ENV=production varlock run -- node dist/server/server.js",
 		"typecheck": "tsc --build --noEmit"
 	},
 	"dependencies": {
@@ -27,6 +27,7 @@
 		"@typescript/native": "catalog:",
 		"eslint": "catalog:",
 		"typescript": "catalog:",
+		"varlock": "catalog:",
 		"vite": "catalog:"
 	}
 }

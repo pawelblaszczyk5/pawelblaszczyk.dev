@@ -22,6 +22,7 @@ const PublicFiles = Layer.effectDiscard(
 		const fileSystem = yield* FileSystem.FileSystem;
 		const path = yield* Path.Path;
 		const router = yield* HttpRouter.HttpRouter;
+
 		const serveFile = yield* HttpStaticServer.make({
 			cacheControl: `public, max-age=${ONE_HOUR_IN_SECONDS.toString()}`,
 			root: CLIENT_DIRECTORY,
@@ -40,7 +41,7 @@ const PublicFiles = Layer.effectDiscard(
 	}),
 );
 
-const Server = NodeHttpServer.layerConfig(createServer, { port: Config.Port("PORT").pipe(Config.withDefault(9_300)) });
+const Server = NodeHttpServer.layerConfig(createServer, { port: Config.Port("PORT") });
 
 HttpRouter.serve(Layer.mergeAll(App, HashedAssets, PublicFiles)).pipe(
 	Layer.provide(Server),

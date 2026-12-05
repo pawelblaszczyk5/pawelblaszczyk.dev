@@ -5,24 +5,24 @@ import { Html } from "effect/ui/html";
 
 import { GetGreeting } from "#src/frontend/queries/get-greeting.js";
 
-export const HomePageNoDeps = Html.component({
+export const HomePage = Html.component({
 	message: Schema.Never,
 	model: Schema.Struct({}),
 	name: "HomePage",
 	queries: { greeting: { args: () => ({}), query: GetGreeting } },
-}).make({
-	head: () => [Head.title("Home")],
-	init: () => ({}),
-	update: ($) => $.model,
-	view: (h) =>
-		h.main(
-			h.h1("pawelblaszczyk.dev"),
-			AsyncResult.match(h.queries.greeting, {
-				onFailure: () => h.p("The greeting couldn't be loaded."),
-				onInitial: () => h.p("Loading…"),
-				onSuccess: ({ value }) => h.p(value),
-			}),
-		),
-});
-
-export const HomePage = HomePageNoDeps.pipe(Component.provide(GetGreeting.layer));
+})
+	.make({
+		head: () => [Head.title("Home")],
+		init: () => ({}),
+		update: ($) => $.model,
+		view: (h) =>
+			h.main(
+				h.h1("pawelblaszczyk.dev"),
+				AsyncResult.match(h.queries.greeting, {
+					onFailure: () => h.p("The greeting couldn't be loaded."),
+					onInitial: () => h.p("Loading…"),
+					onSuccess: (success) => h.p(success.value),
+				}),
+			),
+	})
+	.pipe(Component.provide(GetGreeting.layer));
