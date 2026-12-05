@@ -1,0 +1,53 @@
+{
+	"name": "@pawelblaszczyk.dev/design-system",
+	"description": "Everything related to shared UI concepts across the app. CSS reset, components, theming, styles",
+	"sideEffects": false,
+	"type": "module",
+	"imports": {
+		"#src/*": "./dist/src/*"
+	},
+	"exports": {
+		"./reset.css": "./src/reset.css",
+		"./icons-spritesheet.svg": "./src/icons-spritesheet.svg",
+		"./styles/*": {
+			"types": "./dist/src/styles/*.d.ts",
+			"default": "./dist/src/styles/*.js"
+		},
+		"./theme/*": {
+			"types": "./dist/src/theme/*.d.ts",
+			"default": "./dist/src/theme/*.js"
+		},
+		"./types": {
+			"types": "./dist/src/types/mod.d.ts",
+			"default": "./dist/src/types/mod.js"
+		},
+		"./stylex-env": {
+			"types": "./dist/src/stylex-env.d.ts",
+			"default": "./dist/src/stylex-env.js"
+		}
+	},
+	"files": [
+		"dist",
+		"src/reset.css",
+		"src/icons-spritesheet.svg"
+	],
+	"scripts": {
+		"build": "tsc --build --noCheck && tsc-alias --project tsconfig.source.json",
+		"dev": "tsc --build --noCheck && tsc-alias --project tsconfig.source.json",
+		"lint": "eslint",
+		"lint:fix": "eslint --fix",
+		"typecheck": "tsc --build"
+	},
+	"dependencies": {
+		"@stylexjs/stylex": "catalog:",
+		"effect": "catalog:"
+	},
+	"devDependencies": {
+		"@pawelblaszczyk.dev/eslint-config": "workspace:",
+		"@pawelblaszczyk.dev/typescript-config": "workspace:",
+		"@typescript/native": "catalog:",
+		"eslint": "catalog:",
+		"tsc-alias": "catalog:",
+		"typescript": "catalog:"
+	}
+}

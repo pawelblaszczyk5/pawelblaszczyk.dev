@@ -1,0 +1,44 @@
+{
+	"name": "@pawelblaszczyk.dev/eslint-config",
+	"description": "Shared ESLint config",
+	"type": "module",
+	"exports": {
+		"./core": {
+			"default": "./src/core.js"
+		},
+		"./lingui": {
+			"default": "./src/lingui.js"
+		},
+		"./node": {
+			"default": "./src/node.js"
+		},
+		"./markdown": {
+			"default": "./src/markdown.js"
+		},
+		"./stylex": {
+			"default": "./src/stylex.js"
+		}
+	},
+	"dependencies": {
+		"@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+		"@eslint/js": "^10.0.1",
+		"@eslint/markdown": "^9.0.0",
+		"@pawelblaszczyk.dev/eslint-plugin": "workspace:",
+		"@stylexjs/eslint-plugin": "catalog:",
+		"@stylistic/eslint-plugin": "^6.0.1",
+		"eslint": "catalog:",
+		"eslint-config-flat-gitignore": "^2.4.0",
+		"eslint-import-resolver-typescript": "^4.4.6",
+		"eslint-plugin-de-morgan": "^2.3.0",
+		"eslint-plugin-fp": "^2.3.0",
+		"eslint-plugin-import-x": "^4.19.0",
+		"eslint-plugin-lingui": "^0.16.0",
+		"eslint-plugin-n": "^18.6.0",
+		"eslint-plugin-no-secrets": "^2.3.3",
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"eslint-plugin-promise": "^7.3.0",
+		"eslint-plugin-regexp": "^3.3.3",
+		"eslint-plugin-unicorn": "^80.0.0",
+		"typescript-eslint": "^8.74.0"
+	}
+}

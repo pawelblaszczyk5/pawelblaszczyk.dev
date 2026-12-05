@@ -1,0 +1,5 @@
+{
+	"$schema": "../../node_modules/turbo/schema.json",
+	"extends": ["//"],
+	"tasks": { "typecheck": { "outputs": ["dist/*.tsbuildinfo", "dist/**/*.d.ts"] } }
+}

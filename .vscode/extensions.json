@@ -1,0 +1,10 @@
+{
+	"recommendations": [
+		"dbaeumer.vscode-eslint",
+		"esbenp.prettier-vscode",
+		"bierner.comment-tagged-templates",
+		"mrorz.language-gettext",
+		"streetsidesoftware.code-spell-checker",
+		"antfu.pnpm-catalog-lens"
+	]
+}

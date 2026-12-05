@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event.action }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Verify
+        run: pnpm turbo run build lint typecheck sort-package-json spellcheck format test --continue
+
+      - name: Boundaries
+        run: pnpm turbo boundaries
+
+      - name: Translations
+        run: pnpm run check-translations

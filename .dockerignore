@@ -1,0 +1,38 @@
+.git/
+.github
+.vscode
+
+# dependencies
+
+**/node_modules/
+
+# testing
+
+**/coverage/
+
+# artifacts
+
+**/.turbo/
+**/dist/
+**/out/
+
+# misc
+
+**/.DS_Store
+**/*.pem
+**/*.crt
+**/pnpm-debug.log*
+
+# unnecessary in docker
+
+**/README.md
+**/eslint.config.js
+
+# env files
+**/.env
+**/.env.schema
+**/.env.local
+
+# Agents related
+**/.worktreeinclude
+**/AGENTS.md

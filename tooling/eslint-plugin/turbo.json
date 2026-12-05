@@ -1,0 +1,9 @@
+{
+	"$schema": "../../node_modules/turbo/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"test": { "dependsOn": ["build"] },
+		"test:dev": { "dependsOn": ["build"] },
+		"typecheck": { "outputs": ["dist/*.tsbuildinfo", "dist/**/*.d.ts", "node_modules/.cache/tsc/"] }
+	}
+}

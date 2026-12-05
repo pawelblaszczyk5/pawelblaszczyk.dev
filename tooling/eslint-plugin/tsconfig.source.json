@@ -1,0 +1,6 @@
+{
+	"extends": "@pawelblaszczyk.dev/typescript-config/node-build",
+	"compilerOptions": { "paths": { "#src/*": ["./src/*"] }, "types": ["node"] },
+	"include": ["src"],
+	"exclude": ["src/**/*.spec.ts"]
+}

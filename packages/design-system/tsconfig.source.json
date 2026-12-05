@@ -1,0 +1,5 @@
+{
+	"extends": "@pawelblaszczyk.dev/typescript-config/dom-build",
+	"compilerOptions": { "paths": { "#src/*": ["./src/*"] } },
+	"include": ["src"]
+}

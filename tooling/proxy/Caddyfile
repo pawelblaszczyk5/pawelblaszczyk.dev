@@ -1,0 +1,11 @@
+web.pawelblaszczyk.dev.localhost {
+	reverse_proxy localhost:9300
+}
+
+otel.pawelblaszczyk.dev.localhost {
+	reverse_proxy localhost:9309
+}
+
+drizzle-gateway.pawelblaszczyk.dev.localhost {
+	reverse_proxy localhost:9310
+}

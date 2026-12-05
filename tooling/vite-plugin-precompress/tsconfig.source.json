@@ -1,0 +1,5 @@
+{
+	"extends": ["@pawelblaszczyk.dev/typescript-config/node-build", "@pawelblaszczyk.dev/typescript-config/effect"],
+	"compilerOptions": { "paths": { "#src/*": ["./src/*"] }, "types": ["node"] },
+	"include": ["src"]
+}

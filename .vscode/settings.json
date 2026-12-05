@@ -1,0 +1,10 @@
+{
+	"js/ts.experimental.useTsgo": true,
+	"js/ts.tsdk.path": "./node_modules/@typescript/native/bin",
+	"js/ts.tsdk.additionalLocations": ["./node_modules/@typescript/native/bin"],
+	"js/ts.tsdk.promptToUseWorkspaceVersion": true,
+	"js/ts.preferences.autoImportFileExcludePatterns": ["hono/*"],
+	"editor.quickSuggestions": { "strings": true },
+	"prettier.documentSelectors": ["**/*.svg"],
+	"prettier.prettierPath": "./node_modules/prettier"
+}

@@ -1,0 +1,176 @@
+diff --git a/lib/cjs/stylex.d.ts b/lib/cjs/stylex.d.ts
+index c095378bc1c4797bc926e6ccf0d04dd9919f4dc3..d3e5214dfbb7e480bb726d298120c0c559cb0e93 100644
+--- a/lib/cjs/stylex.d.ts
++++ b/lib/cjs/stylex.d.ts
+@@ -21,6 +21,7 @@ import type {
+   StyleX$Create,
+   StyleX$CreateTheme,
+   StyleX$DefineVars,
++  StyleX$DefineVarsNested,
+   StyleX$DefineConsts,
+   StyleXArray,
+   StyleXClassNameFor,
+@@ -70,11 +71,7 @@ export declare const unstable_conditional: <
+   _value: T,
+ ) => T;
+ export declare type unstable_conditional = typeof unstable_conditional;
+-export declare const unstable_defineVarsNested: <
+-  T extends { readonly [key: string]: NestedVarsValue },
+->(
+-  _styles: T,
+-) => T;
++export declare const unstable_defineVarsNested: StyleX$DefineVarsNested;
+ export declare type unstable_defineVarsNested =
+   typeof unstable_defineVarsNested;
+ export declare const unstable_defineConstsNested: <
+@@ -231,11 +228,7 @@ type IStyleX = {
+   >(
+     value: T,
+   ) => T;
+-  unstable_defineVarsNested: <
+-    T extends { readonly [key: string]: NestedVarsValue },
+-  >(
+-    tokens: T,
+-  ) => T;
++  unstable_defineVarsNested: StyleX$DefineVarsNested;
+   unstable_defineConstsNested: <
+     T extends { readonly [key: string]: NestedConstsValue },
+   >(
+diff --git a/lib/cjs/types/StyleXTypes.d.ts b/lib/cjs/types/StyleXTypes.d.ts
+index b3c938e5ffa69d2affddc8a5ac4ba2e3cd8fa2a3..38fab4c7ce915c177a22b0554afb9807148f033e 100644
+--- a/lib/cjs/types/StyleXTypes.d.ts
++++ b/lib/cjs/types/StyleXTypes.d.ts
+@@ -32,8 +32,9 @@ export type StyleXArray<T> = T | ReadonlyArray<StyleXArray<T>>;
+ 
+ type PseudoClassStr = `:${string}`;
+ type AtRuleStr = `@${string}`;
++type AttributeSelectorStr = `[${string}]`;
+ 
+-type CondStr = PseudoClassStr | AtRuleStr;
++type CondStr = PseudoClassStr | AtRuleStr | AttributeSelectorStr;
+ 
+ type CSSPropertiesWithExtras = Partial<
+   Readonly<
+@@ -383,14 +384,21 @@ export type NestedStringValue =
+   | string
+   | { readonly [key: string]: NestedStringValue };
+ 
+-// unstable_defineVarsNested: preserves nested key structure in output.
+-// Uses generic <T> to give consumers key-level autocomplete.
+-// Leaf values are replaced with var(--hash) strings at compile time.
++export type NestedVarGroup<T> = Readonly<{
++  [Key in keyof T]: T[Key] extends string | CSSType<string | number>
++    ? StyleXVar<UnwrapVars<T[Key]>>
++    : T[Key] extends { readonly default: unknown }
++      ? Exclude<keyof T[Key], 'default' | `@${string}`> extends never
++        ? StyleXVar<UnwrapVars<NestedVarGroup<T[Key]>[keyof T[Key]]>>
++        : NestedVarGroup<T[Key]>
++      : NestedVarGroup<T[Key]>;
++}>;
++
+ export type StyleX$DefineVarsNested = <
+   const T extends { [key: string]: NestedVarsValue },
+ >(
+   tokens: T,
+-) => T;
++) => NestedVarGroup<T>;
+ 
+ // unstable_defineConstsNested: same as input — values inlined at compile time.
+ export type StyleX$DefineConstsNested = <
+diff --git a/lib/es/stylex.d.ts b/lib/es/stylex.d.ts
+index c095378bc1c4797bc926e6ccf0d04dd9919f4dc3..a363b2841ace9e3fc06b617222bea80d5558448c 100644
+--- a/lib/es/stylex.d.ts
++++ b/lib/es/stylex.d.ts
+@@ -21,6 +21,7 @@ import type {
+   StyleX$Create,
+   StyleX$CreateTheme,
+   StyleX$DefineVars,
++  StyleX$DefineVarsNested,
+   StyleX$DefineConsts,
+   StyleXArray,
+   StyleXClassNameFor,
+@@ -70,11 +71,7 @@ export declare const unstable_conditional: <
+   _value: T,
+ ) => T;
+ export declare type unstable_conditional = typeof unstable_conditional;
+-export declare const unstable_defineVarsNested: <
+-  T extends { readonly [key: string]: NestedVarsValue },
+->(
+-  _styles: T,
+-) => T;
++export declare const unstable_defineVarsNested: StyleX$DefineVarsNested;
+ export declare type unstable_defineVarsNested =
+   typeof unstable_defineVarsNested;
+ export declare const unstable_defineConstsNested: <
+@@ -231,11 +228,7 @@ type IStyleX = {
+   >(
+     value: T,
+   ) => T;
+-  unstable_defineVarsNested: <
+-    T extends { readonly [key: string]: NestedVarsValue },
+-  >(
+-    tokens: T,
+-  ) => T;
++  unstable_defineVarsNested: StyleX$DefineVarsNested;
+   unstable_defineConstsNested: <
+     T extends { readonly [key: string]: NestedConstsValue },
+   >(
+@@ -249,3 +242,6 @@ type IStyleX = {
+ };
+ export declare const legacyMerge: IStyleX;
+ export declare type legacyMerge = typeof legacyMerge;
++
++import * as stylex from './stylex';
++export { stylex as default };
+diff --git a/lib/es/stylex.mjs b/lib/es/stylex.mjs
+index 5a8fe56a45590b80d2334a3d88fe12bbedb0e7c1..a74dd4578eac7f406686d7cc0b41e24cef14e2b7 100644
+--- a/lib/es/stylex.mjs
++++ b/lib/es/stylex.mjs
+@@ -294,3 +294,6 @@ const legacyMerge = /*@__PURE__*/ function () {
+ }();
+ 
+ export { attrs, create, createTheme, defaultMarker, defineConsts, defineMarker, defineVars, env, firstThatWorks, keyframes, legacyMerge, positionTry, props, types, unstable_conditional, unstable_createThemeNested, unstable_defineConstsNested, unstable_defineVarsNested, viewTransitionClass, when };
++
++import * as stylex from './stylex.mjs';
++export { stylex as default };
+diff --git a/lib/es/types/StyleXTypes.d.ts b/lib/es/types/StyleXTypes.d.ts
+index b3c938e5ffa69d2affddc8a5ac4ba2e3cd8fa2a3..38fab4c7ce915c177a22b0554afb9807148f033e 100644
+--- a/lib/es/types/StyleXTypes.d.ts
++++ b/lib/es/types/StyleXTypes.d.ts
+@@ -32,8 +32,9 @@ export type StyleXArray<T> = T | ReadonlyArray<StyleXArray<T>>;
+ 
+ type PseudoClassStr = `:${string}`;
+ type AtRuleStr = `@${string}`;
++type AttributeSelectorStr = `[${string}]`;
+ 
+-type CondStr = PseudoClassStr | AtRuleStr;
++type CondStr = PseudoClassStr | AtRuleStr | AttributeSelectorStr;
+ 
+ type CSSPropertiesWithExtras = Partial<
+   Readonly<
+@@ -383,14 +384,21 @@ export type NestedStringValue =
+   | string
+   | { readonly [key: string]: NestedStringValue };
+ 
+-// unstable_defineVarsNested: preserves nested key structure in output.
+-// Uses generic <T> to give consumers key-level autocomplete.
+-// Leaf values are replaced with var(--hash) strings at compile time.
++export type NestedVarGroup<T> = Readonly<{
++  [Key in keyof T]: T[Key] extends string | CSSType<string | number>
++    ? StyleXVar<UnwrapVars<T[Key]>>
++    : T[Key] extends { readonly default: unknown }
++      ? Exclude<keyof T[Key], 'default' | `@${string}`> extends never
++        ? StyleXVar<UnwrapVars<NestedVarGroup<T[Key]>[keyof T[Key]]>>
++        : NestedVarGroup<T[Key]>
++      : NestedVarGroup<T[Key]>;
++}>;
++
+ export type StyleX$DefineVarsNested = <
+   const T extends { [key: string]: NestedVarsValue },
+ >(
+   tokens: T,
+-) => T;
++) => NestedVarGroup<T>;
+ 
+ // unstable_defineConstsNested: same as input — values inlined at compile time.
+ export type StyleX$DefineConstsNested = <

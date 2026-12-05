@@ -1,0 +1,79 @@
+# cspell:ignore esbuild, unrs, msgpackr, vitest, subdeps, hono, dedupe, estree
+packages:
+  - apps/*
+  - packages/*
+  - tooling/*
+
+allowBuilds:
+  lefthook: false
+  unrs-resolver: true
+
+allowUnusedPatches: false
+autoDedupe: true
+blockExoticSubdeps: true
+
+catalog:
+  "@babel/core": "^7.29.0"
+  "@babel/preset-typescript": ^7.28.5
+  "@effect/tsgo": ^0.74.4
+  "@effect/platform-browser": ^4.2.0
+  "@effect/platform-node": ^4.2.0
+  "@effect/platform-node-shared": ^4.2.0
+  "@effect/sql-pg": ^4.2.0
+  "@effect/vitest": ^4.2.0
+  "@hono/node-server": ^2.1.11
+  "@lingui/core": ^6.12.0
+  "@lingui/babel-plugin-lingui-macro": ^6.12.0
+  "@lingui/cli": ^6.12.0
+  "@lingui/conf": ^6.12.0
+  "@lingui/vite-plugin": ^6.12.0
+  "@rolldown/plugin-babel": ^0.3.2
+  "@stylexjs/babel-plugin": ^0.19.2
+  "@stylexjs/eslint-plugin": ^0.19.2
+  "@stylexjs/postcss-plugin": ^0.19.2
+  "@stylexjs/stylex": ^0.19.2
+  "@types/node": ^26.6.11
+  "@typescript/native": "npm:typescript@^7.0.2"
+  "@typescript-eslint/rule-tester": ^8.74.0
+  "@typescript-eslint/utils": ^8.74.0
+  arkregex: ^0.0.18
+  effect: ^4.2.0
+  eslint: ^10.16.0
+  fontaine: ^1.1.0
+  hono: ^4.13.23
+  tsc-alias: ^1.9.12
+  typescript: npm:@typescript/typescript6@^6.0.2
+  varlock: ^1.25.0
+  vite: ^8.4.1
+  vitest: ^5.1.2
+  vite-plugin-devtools-json: ^1.1.2
+  wait-on: ^9.5.1
+
+disallowWorkspaceCycles: true
+engineStrict: true
+linkWorkspacePackages: true
+minimumReleaseAge: 1440
+
+lockfile:
+  includeResolutionSettings: true
+
+overrides:
+  eslint-import-resolver-typescript>eslint-plugin-import: "-"
+  "@typescript-eslint/typescript-estree>@typescript/native:peer": "-"
+
+patchedDependencies:
+  # "@babel/preset-typescript@7.28.5": patches/@babel__preset-typescript.patch
+  "@stylexjs/stylex@0.19.2": patches/@stylexjs__stylex.patch
+  prettier-plugin-sql@0.20.0: patches/prettier-plugin-sql.patch
+
+permissions:
+  taze:
+    skills: false
+  varlock:
+    skills: false
+
+saveWorkspaceProtocol: true
+strictDepBuilds: true
+strictPeerDependencies: true
+trustLockfile: true
+verifyDepsBeforeRun: "install"

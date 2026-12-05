@@ -1,0 +1,36 @@
+name: "pawelblaszczyk.dev"
+
+services:
+  otel-lgtm:
+    image: grafana/otel-lgtm:0.41.2
+    restart: unless-stopped
+    ports:
+      - 9308:4318
+      - 9309:3000
+    volumes:
+      - otel_data:/data
+
+  postgres:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pawelblaszczyk.dev
+      POSTGRES_USER: pawelblaszczyk.dev
+      POSTGRES_PASSWORD: example_password_123
+    ports:
+      - 9306:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  drizzle-gateway:
+    image: ghcr.io/drizzle-team/gateway:1.8.0
+    restart: unless-stopped
+    ports:
+      - 9310:4983
+    volumes:
+      - drizzle_data:/app
+
+volumes:
+  otel_data:
+  postgres_data:
+  drizzle_data:

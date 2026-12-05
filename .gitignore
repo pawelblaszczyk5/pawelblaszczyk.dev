@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# testing
+coverage/
+
+# artifacts
+.turbo/
+dist/
+out/
+
+# vcs
+.jj/
+
+# misc
+.DS_Store
+*.pem
+pnpm-debug.log*
+
+# env files
+.env
+.env.local
+
+# Agents related
+.worktreeinclude

@@ -1,0 +1,37 @@
+{
+	"name": "@pawelblaszczyk.dev/eslint-plugin",
+	"description": "Custom ESLint rules for this project",
+	"sideEffects": false,
+	"type": "module",
+	"imports": {
+		"#src/*": "./dist/src/*"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/src/mod.d.ts",
+			"default": "./dist/src/mod.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc --build --noCheck && tsc-alias --project tsconfig.source.json",
+		"dev": "tsc --build --noCheck && tsc-alias --project tsconfig.source.json",
+		"test": "vitest run",
+		"test:dev": "vitest dev",
+		"typecheck": "tsc --build"
+	},
+	"dependencies": {
+		"@typescript-eslint/utils": "catalog:",
+		"arkregex": "catalog:",
+		"effect": "catalog:",
+		"typescript": "catalog:"
+	},
+	"devDependencies": {
+		"@pawelblaszczyk.dev/typescript-config": "workspace:",
+		"@types/node": "catalog:",
+		"@typescript-eslint/rule-tester": "catalog:",
+		"@typescript/native": "catalog:",
+		"eslint": "catalog:",
+		"tsc-alias": "catalog:",
+		"vitest": "catalog:"
+	}
+}

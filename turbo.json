@@ -1,0 +1,33 @@
+{
+	"$schema": "./node_modules/turbo/schema.json",
+	"global": {
+		"ui": "tui",
+		"remoteCache": { "teamSlug": "pawelblaszczyk.dev", "apiUrl": "https://turborepo.pawelblaszczyk.dev" },
+		"inputs": [".dockerignore"]
+	},
+	"futureFlags": {
+		"affectedUsingTaskInputs": true,
+		"errorsOnlyShowHash": true,
+		"filterUsingTasks": true,
+		"globalConfiguration": true,
+		"longerSignatureKey": true,
+		"pruneIncludesGlobalFiles": true,
+		"watchUsingTaskInputs": true
+	},
+	"tasks": {
+		"lint": { "dependsOn": ["^build"] },
+		"lint:fix": { "dependsOn": ["^build"], "cache": false },
+		"build": { "dependsOn": ["extract-translations", "^build"], "outputs": ["dist/"] },
+		"typecheck": { "dependsOn": ["^build"] },
+		"dev": { "dependsOn": ["^dev"], "cache": false },
+		"preview": { "dependsOn": ["build"], "cache": false },
+		"extract-translations": { "dependsOn": [] },
+		"test": { "dependsOn": ["^build"] },
+		"test:dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
+		"//#format": { "dependsOn": [] },
+		"//#format:fix": { "dependsOn": [], "cache": false },
+		"//#sort-package-json": { "inputs": ["package.json", "{apps,packages,tooling}/*/package.json"], "dependsOn": [] },
+		"//#sort-package-json:fix": { "dependsOn": [], "cache": false },
+		"//#spellcheck": { "dependsOn": [] }
+	}
+}

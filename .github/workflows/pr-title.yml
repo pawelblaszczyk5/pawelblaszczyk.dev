@@ -1,0 +1,36 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-pr-title:
+    name: Verify PR title
+    timeout-minutes: 1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types="build|chore|ci|docs|feat|fix|perf|refactor|test"
+          scopes="$(jq -r '.name | sub("^@pawelblaszczyk.dev/"; "")' {apps,packages,tooling}/*/package.json | paste -sd '|' -)"
+
+          if [[ ! "$PR_TITLE" =~ ^($types)(\(($scopes)\))?!?:\ [^[:space:]].*$ ]]; then
+            echo "❌ ERROR: PR title isn't a valid Conventional Commit: $PR_TITLE"
+            echo "💡 Use \"<type>(<scope>): <description>\", where scope is optional"
+            echo "✨ Types: ${types//|/, }"
+            echo "✨ Scopes: ${scopes//|/, }"
+            exit 1
+          fi

@@ -1,0 +1,9 @@
+{
+	"name": "@pawelblaszczyk.dev/environment",
+	"description": "Docker compose setting up a local environment",
+	"type": "module",
+	"scripts": {
+		"dev": "docker compose up --detach --wait && docker compose logs --follow",
+		"preview": "docker compose up"
+	}
+}

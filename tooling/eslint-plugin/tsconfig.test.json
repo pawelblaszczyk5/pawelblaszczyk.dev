@@ -1,0 +1,6 @@
+{
+	"extends": "@pawelblaszczyk.dev/typescript-config/node-no-build",
+	"compilerOptions": { "paths": { "#src/*": ["./src/*"] }, "types": ["node"] },
+	"references": [{ "path": "./tsconfig.source.json" }],
+	"include": ["src/**/*.spec.ts", "vitest.config.ts", "vitest.setup.ts"]
+}

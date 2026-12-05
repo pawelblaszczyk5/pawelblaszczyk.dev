@@ -1,0 +1,7 @@
+pre-push:
+  jobs:
+    - name: ci
+      run: pnpm run ci
+
+    - name: translations
+      run: pnpm run check-translations
