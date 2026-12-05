@@ -1,6 +1,6 @@
 import type { Renderer } from "effect/ui";
 
-import { Effect, Layer, Predicate } from "effect";
+import { Effect, Layer, Logger, Predicate } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { Router } from "effect/ui";
 import { BrowserRouter, HtmlHydrate } from "effect/ui/html";
@@ -19,6 +19,7 @@ if (Predicate.isNull(root) || Predicate.isUndefined(state)) {
 HtmlHydrate.hydrate(App, Router.props(AppRoute), root, JSON.parse(state) as Renderer.State).pipe(
 	Layer.provide([BrowserRouter.layer({ routes: AppRoute }), WebRpcClient.layerHttp]),
 	Layer.provide(FetchHttpClient.layer),
+	Layer.provide(Logger.layer([Logger.consolePrettyBrowser({ colors: true })])),
 	Layer.launch,
 	Effect.runFork,
 );

@@ -5,6 +5,7 @@ import { Router } from "effect/ui";
 import { HtmlServer } from "effect/ui/html";
 import { document } from "virtual:effect/ui/document";
 
+import { ServerObservability } from "#src/backend/observability.js";
 import { RpcHandlers, RpcRoutes } from "#src/backend/rpc.js";
 import { App } from "#src/frontend/app.js";
 import { AppRoute } from "#src/frontend/routes.js";
@@ -55,7 +56,8 @@ const Pages = Layer.effectDiscard(
 	}),
 ).pipe(Layer.provide(InProcessRpcClient));
 
-const AppLayer = Layer.mergeAll(Pages, RpcRoutes);
+// NOTE Observability is part of this Layer's output, so the server that runs it, in dev and in production, logs and traces with it.
+const AppLayer = Layer.mergeAll(Pages, RpcRoutes).pipe(Layer.provideMerge(ServerObservability));
 
 export default AppLayer;
 
