@@ -1,8 +1,11 @@
+import type { HttpServerResponse } from "effect/http";
+
 import { NodeHttpClient } from "@effect/platform-node";
 import {
 	Array,
 	Cause,
 	Clock,
+	Config,
 	Context,
 	Effect,
 	Exit,
@@ -16,7 +19,7 @@ import {
 	Struct,
 	Tracer,
 } from "effect";
-import { Headers, HttpEffect, HttpRouter, HttpServerError, HttpServerRequest, HttpServerResponse } from "effect/http";
+import { Headers, HttpServerError, HttpServerRequest } from "effect/http";
 import { Otlp, OtlpSerialization } from "effect/observability";
 
 const railwayJsonLogger = Logger.make((options) => {
@@ -37,26 +40,17 @@ const railwayJsonLogger = Logger.make((options) => {
 	);
 }).pipe(Logger.withConsoleLog);
 
-const LoggerLayer = Logger.layer([import.meta.env.DEV ? Logger.consolePretty({ colors: true }) : railwayJsonLogger]);
+const LoggerLayer = Layer.unwrap(
+	Effect.gen(function* () {
+		const NODE_ENV = yield* Config.Literals(["development", "production"], "NODE_ENV");
 
-const RequestIdLayer = HttpRouter.middleware(
-	HttpEffect.withPreResponseHandler((_, response) =>
-		Effect.currentSpan.pipe(
-			Effect.map((span) => HttpServerResponse.setHeader(response, "x-request-id", span.traceId)),
-			Effect.orElseSucceed(() => response),
-		),
-	),
-	{ global: true },
+		return Logger.layer([NODE_ENV === "development" ? Logger.consolePretty({ colors: true }) : railwayJsonLogger]);
+	}),
 );
 
-/**
-Logs, traces and metrics for the server. Each signal is exported over OTLP only when its `OTEL_<SIGNAL>_EXPORTER`
-variable includes `otlp`, with the endpoint, headers and service name read from the standard OpenTelemetry variables.
-*/
-export const ServerObservability = Layer.mergeAll(
-	Layer.provideMerge(Otlp.layerFromConfig(), LoggerLayer),
-	RequestIdLayer,
-).pipe(Layer.provide([OtlpSerialization.layerProtobuf, NodeHttpClient.layerUndici]));
+export const ServerObservability = Layer.provideMerge(Otlp.layerFromConfig(), LoggerLayer).pipe(
+	Layer.provide([OtlpSerialization.layerProtobuf, NodeHttpClient.layerUndici]),
+);
 
 export const requestLogger = <E, R>(
 	httpEffect: Effect.Effect<HttpServerResponse.HttpServerResponse, E, HttpServerRequest.HttpServerRequest | R>,

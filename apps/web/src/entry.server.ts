@@ -56,7 +56,6 @@ const Pages = Layer.effectDiscard(
 	}),
 ).pipe(Layer.provide(InProcessRpcClient));
 
-// NOTE Observability is part of this Layer's output, so the server that runs it, in dev and in production, logs and traces with it.
 const AppLayer = Layer.mergeAll(Pages, RpcRoutes).pipe(Layer.provideMerge(ServerObservability));
 
 export default AppLayer;
