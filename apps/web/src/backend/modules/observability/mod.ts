@@ -1,5 +1,3 @@
-import type { HttpServerResponse } from "effect/http";
-
 import { NodeHttpClient } from "@effect/platform-node";
 import {
 	Array,
@@ -15,11 +13,12 @@ import {
 	Match,
 	Option,
 	Predicate,
+	Ref,
 	String,
 	Struct,
 	Tracer,
 } from "effect";
-import { Headers, HttpServerError, HttpServerRequest } from "effect/http";
+import { Headers, HttpEffect, HttpRouter, HttpServerError, HttpServerRequest, HttpServerResponse } from "effect/http";
 import { Otlp, OtlpSerialization } from "effect/observability";
 
 const railwayJsonLogger = Logger.make((options) => {
@@ -48,9 +47,47 @@ const LoggerLayer = Layer.unwrap(
 	}),
 );
 
-export const ServerObservability = Layer.provideMerge(Otlp.layerFromConfig(), LoggerLayer).pipe(
-	Layer.provide([OtlpSerialization.layerProtobuf, NodeHttpClient.layerUndici]),
+const OtlpSerializationLayer = Layer.unwrap(
+	Effect.gen(function* () {
+		const protocol = yield* Config.Literals(["http/protobuf", "http/json"], "OTEL_EXPORTER_OTLP_PROTOCOL").pipe(
+			Config.withDefault("http/protobuf"),
+		);
+
+		return protocol === "http/json" ? OtlpSerialization.layerJson : OtlpSerialization.layerProtobuf;
+	}),
 );
+
+const RequestIdLayer = HttpRouter.middleware(
+	HttpEffect.withPreResponseHandler((_, response) =>
+		Effect.currentSpan.pipe(
+			Effect.map((span) => HttpServerResponse.setHeader(response, "x-request-id", span.traceId)),
+			Effect.orElseSucceed(() => response),
+		),
+	),
+	{ global: true },
+);
+
+export const ServerObservability = Layer.mergeAll(
+	Layer.provideMerge(Otlp.layerFromConfig(), LoggerLayer),
+	RequestIdLayer,
+).pipe(Layer.provide([OtlpSerializationLayer, NodeHttpClient.layerUndici]));
+
+class RequestLogAnnotations extends Context.Service<RequestLogAnnotations, Ref.Ref<Record<string, unknown>>>()(
+	"@pawelblaszczyk.dev/web/backend/modules/observability/mod/RequestLogAnnotations",
+) {}
+
+export const annotateRequestLogs =
+	(annotations: Record<string, unknown>) =>
+	<A, E, R>(effect: Effect.Effect<A, E, R>) =>
+		Effect.gen(function* () {
+			const requestLogAnnotations = yield* Effect.serviceOption(RequestLogAnnotations);
+
+			if (Option.isSome(requestLogAnnotations)) {
+				yield* Ref.update(requestLogAnnotations.value, Struct.assign(annotations));
+			}
+
+			return yield* Effect.annotateLogs(effect, annotations);
+		});
 
 export const requestLogger = <E, R>(
 	httpEffect: Effect.Effect<HttpServerResponse.HttpServerResponse, E, HttpServerRequest.HttpServerRequest | R>,
@@ -60,8 +97,9 @@ export const requestLogger = <E, R>(
 		const path = Array.headNonEmpty(String.split(request.url, "?"));
 
 		const handled = Effect.gen(function* () {
+			const requestLogAnnotations = yield* Ref.make<Record<string, unknown>>({});
 			const startedAt = yield* Clock.currentTimeMillis;
-			const exit = yield* Effect.exit(httpEffect);
+			const exit = yield* Effect.exit(Effect.provideService(httpEffect, RequestLogAnnotations, requestLogAnnotations));
 			const durationMs = (yield* Clock.currentTimeMillis) - startedAt;
 
 			const [response, cause] = yield* Exit.match(exit, {
@@ -84,7 +122,14 @@ export const requestLogger = <E, R>(
 			);
 
 			yield* Effect.logWithLevel(level)("Handled HTTP request", level === "Error" ? cause : Cause.empty).pipe(
-				Effect.annotateLogs({ durationMs, httpMethod: request.method, httpPath: path, httpStatus: response.status }),
+				Effect.annotateLogs(
+					Struct.assign(yield* Ref.get(requestLogAnnotations), {
+						durationMs,
+						httpMethod: request.method,
+						httpPath: path,
+						httpStatus: response.status,
+					}),
+				),
 			);
 
 			return yield* exit;
