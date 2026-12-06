@@ -1,0 +1,33 @@
+{
+	"name": "@pawelblaszczyk.dev/web",
+	"description": "Personal website",
+	"sideEffects": false,
+	"type": "module",
+	"imports": {
+		"#src/*": "./src/*"
+	},
+	"scripts": {
+		"build": "vite build",
+		"dev": "varlock run -- vite dev",
+		"lint": "eslint",
+		"lint:fix": "eslint --fix",
+		"preview": "NODE_ENV=production varlock run -- node dist/server/server.js",
+		"typecheck": "tsc --build --noEmit"
+	},
+	"dependencies": {
+		"@effect/platform-node": "catalog:",
+		"effect": "catalog:"
+	},
+	"devDependencies": {
+		"@effect/tsgo": "catalog:",
+		"@effect/ui-devtools": "catalog:",
+		"@pawelblaszczyk.dev/eslint-config": "workspace:",
+		"@pawelblaszczyk.dev/typescript-config": "workspace:",
+		"@types/node": "catalog:",
+		"@typescript/native": "catalog:",
+		"eslint": "catalog:",
+		"typescript": "catalog:",
+		"varlock": "catalog:",
+		"vite": "catalog:"
+	}
+}
