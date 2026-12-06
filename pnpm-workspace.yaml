@@ -62,7 +62,7 @@ overrides:
   "@typescript-eslint/typescript-estree>@typescript/native:peer": "-"
 
 patchedDependencies:
-  # "@babel/preset-typescript@7.28.5": patches/@babel__preset-typescript.patch
+  "@babel/preset-typescript@7.29.17": patches/@babel__preset-typescript.patch
   "@stylexjs/stylex@0.19.2": patches/@stylexjs__stylex.patch
   prettier-plugin-sql@0.20.0: patches/prettier-plugin-sql.patch
 

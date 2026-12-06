@@ -1,32 +1,67 @@
 import { DevToolsVite } from "@effect/ui-devtools/node";
+import babel from "@rolldown/plugin-babel";
+// @ts-expect-error - untyped module
+import stylexPostcssPlugin from "@stylexjs/postcss-plugin";
 import { Predicate } from "effect";
 import * as HtmlServerVite from "effect/ui/html/HtmlServerVite";
 import { defineConfig } from "vite";
 
+import { env } from "@pawelblaszczyk.dev/design-system/stylex-env";
+
 const SERVER_ENVIRONMENT = "server";
 
-export default defineConfig({
-	build: { outDir: "dist/client" },
-	builder: {
-		buildApp: async (builder) => {
-			const serverEnvironment = builder.environments[SERVER_ENVIRONMENT];
+const typedStylexPostcssPlugin = stylexPostcssPlugin as (options: {
+	babelConfig: unknown;
+	include: Array<string>;
+	useCSSLayers: boolean;
+}) => never;
 
-			if (Predicate.isUndefined(serverEnvironment)) {
-				throw new TypeError(`Missing "${SERVER_ENVIRONMENT}" environment`);
-			}
+export default defineConfig((environment) => {
+	const stylexBabelPlugin = [
+		"@stylexjs/babel-plugin",
+		{
+			dev: environment.command === "serve",
+			env,
+			treeshakeCompensation: true,
+			unstable_moduleResolution: { type: "commonJS" },
+		},
+	];
 
-			await builder.build(serverEnvironment);
+	return {
+		build: { outDir: "dist/client" },
+		builder: {
+			buildApp: async (builder) => {
+				const serverEnvironment = builder.environments[SERVER_ENVIRONMENT];
+
+				if (Predicate.isUndefined(serverEnvironment)) {
+					throw new TypeError(`Missing "${SERVER_ENVIRONMENT}" environment`);
+				}
+
+				await builder.build(serverEnvironment);
+			},
 		},
-	},
-	environments: {
-		[SERVER_ENVIRONMENT]: {
-			build: { outDir: "dist/server", rolldownOptions: { input: "src/server.ts" } },
-			consumer: "server",
+		css: {
+			postcss: {
+				plugins: [
+					typedStylexPostcssPlugin({
+						babelConfig: { babelrc: false, plugins: [stylexBabelPlugin], presets: ["@babel/preset-typescript"] },
+						include: ["./src/**/*.ts", "../../packages/*/dist/src/**/*.js"],
+						useCSSLayers: true,
+					}),
+				],
+			},
 		},
-	},
-	plugins: [
-		HtmlServerVite.plugin({ entry: "/src/entry.server.ts" }),
-		DevToolsVite.plugin({ dispatch: true, port: 9_301 }),
-	],
-	server: { port: 9_300, strictPort: true },
+		environments: {
+			[SERVER_ENVIRONMENT]: {
+				build: { outDir: "dist/server", rolldownOptions: { input: "src/server.ts" } },
+				consumer: "server",
+			},
+		},
+		plugins: [
+			babel({ plugins: [stylexBabelPlugin] }),
+			HtmlServerVite.plugin({ entry: "/src/entry.server.ts" }),
+			DevToolsVite.plugin({ dispatch: true, port: 9_301 }),
+		],
+		server: { port: 9_300, strictPort: true },
+	};
 });

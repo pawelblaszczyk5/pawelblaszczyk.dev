@@ -16,13 +16,20 @@
 	},
 	"dependencies": {
 		"@effect/platform-node": "catalog:",
+		"@pawelblaszczyk.dev/design-system": "workspace:",
+		"@stylexjs/stylex": "catalog:",
 		"effect": "catalog:"
 	},
 	"devDependencies": {
+		"@babel/core": "catalog:",
+		"@babel/preset-typescript": "catalog:",
 		"@effect/tsgo": "catalog:",
 		"@effect/ui-devtools": "catalog:",
 		"@pawelblaszczyk.dev/eslint-config": "workspace:",
 		"@pawelblaszczyk.dev/typescript-config": "workspace:",
+		"@rolldown/plugin-babel": "catalog:",
+		"@stylexjs/babel-plugin": "catalog:",
+		"@stylexjs/postcss-plugin": "catalog:",
 		"@types/node": "catalog:",
 		"@typescript/native": "catalog:",
 		"eslint": "catalog:",

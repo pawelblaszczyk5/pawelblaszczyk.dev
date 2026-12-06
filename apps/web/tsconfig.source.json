@@ -2,7 +2,12 @@
 	"extends": ["@pawelblaszczyk.dev/typescript-config/dom-no-build", "@pawelblaszczyk.dev/typescript-config/effect"],
 	"compilerOptions": {
 		"paths": { "#src/*": ["./src/*"] },
-		"types": ["effect/ui/html/HtmlServerViteDocument", "node", "vite/client"]
+		"types": [
+			"@pawelblaszczyk.dev/design-system/stylex-env",
+			"effect/ui/html/HtmlServerViteDocument",
+			"node",
+			"vite/client"
+		]
 	},
 	"include": ["src"]
 }
