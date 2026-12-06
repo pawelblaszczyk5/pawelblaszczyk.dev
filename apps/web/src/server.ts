@@ -4,6 +4,7 @@ import { HttpRouter, HttpStaticServer } from "effect/http";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 
+import { requestLogger } from "#src/backend/modules/observability/mod.js";
 import App from "#src/entry.server.js";
 
 const CLIENT_DIRECTORY = fileURLToPath(new URL("../client", import.meta.url));
@@ -42,8 +43,7 @@ const PublicFiles = Layer.effectDiscard(
 
 const Server = NodeHttpServer.layerConfig(createServer, { port: Config.Port("PORT") });
 
-HttpRouter.serve(Layer.mergeAll(App, HashedAssets, PublicFiles)).pipe(
-	Layer.provide(Server),
-	Layer.launch,
-	NodeRuntime.runMain,
-);
+HttpRouter.serve(Layer.mergeAll(App, HashedAssets, PublicFiles), {
+	disableLogger: true,
+	middleware: requestLogger,
+}).pipe(Layer.provide(Server), Layer.launch, NodeRuntime.runMain);
