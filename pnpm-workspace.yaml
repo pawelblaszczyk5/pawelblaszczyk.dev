@@ -14,7 +14,6 @@ blockExoticSubdeps: true
 
 catalog:
   "@babel/core": "^7.29.0"
-  "@babel/preset-typescript": ^7.28.5
   "@effect/tsgo": ^0.74.4
   "@effect/platform-browser": ^4.2.0
   "@effect/platform-node": ^4.2.0
@@ -62,7 +61,6 @@ overrides:
   "@typescript-eslint/typescript-estree>@typescript/native:peer": "-"
 
 patchedDependencies:
-  "@babel/preset-typescript@7.29.17": patches/@babel__preset-typescript.patch
   "@stylexjs/stylex@0.19.2": patches/@stylexjs__stylex.patch
   prettier-plugin-sql@0.20.0: patches/prettier-plugin-sql.patch
 

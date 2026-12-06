@@ -44,7 +44,7 @@ export default defineConfig((environment) => {
 			postcss: {
 				plugins: [
 					typedStylexPostcssPlugin({
-						babelConfig: { babelrc: false, plugins: [stylexBabelPlugin], presets: ["@babel/preset-typescript"] },
+						babelConfig: { babelrc: false, parserOpts: { plugins: ["typescript"] }, plugins: [stylexBabelPlugin] },
 						include: ["./src/**/*.ts", "../../packages/*/dist/src/**/*.js"],
 						useCSSLayers: true,
 					}),

@@ -22,7 +22,6 @@
 	},
 	"devDependencies": {
 		"@babel/core": "catalog:",
-		"@babel/preset-typescript": "catalog:",
 		"@effect/tsgo": "catalog:",
 		"@effect/ui-devtools": "catalog:",
 		"@pawelblaszczyk.dev/eslint-config": "workspace:",
