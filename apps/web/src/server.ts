@@ -16,7 +16,6 @@ const HashedAssets = HttpStaticServer.layer({
 	root: `${CLIENT_DIRECTORY}/assets`,
 });
 
-// NOTE The router picks a single route, so each top-level file from `public/` gets its own route ahead of the pages' catch-all.
 const PublicFiles = Layer.effectDiscard(
 	Effect.gen(function* () {
 		const fileSystem = yield* FileSystem.FileSystem;
