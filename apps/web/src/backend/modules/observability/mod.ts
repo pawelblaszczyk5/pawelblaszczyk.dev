@@ -76,67 +76,64 @@ class RequestLogAnnotations extends Context.Service<RequestLogAnnotations, Ref.R
 	"@pawelblaszczyk.dev/web/backend/modules/observability/mod/RequestLogAnnotations",
 ) {}
 
-export const annotateRequestLogs =
-	(annotations: Record<string, unknown>) =>
-	<A, E, R>(effect: Effect.Effect<A, E, R>) =>
-		Effect.gen(function* () {
-			const requestLogAnnotations = yield* Effect.serviceOption(RequestLogAnnotations);
+export const annotateRequestLogs = (annotations: Record<string, unknown>) =>
+	Effect.fnUntraced(function* <A, E, R>(effect: Effect.Effect<A, E, R>) {
+		const requestLogAnnotations = yield* Effect.serviceOption(RequestLogAnnotations);
 
-			if (Option.isSome(requestLogAnnotations)) {
-				yield* Ref.update(requestLogAnnotations.value, Struct.assign(annotations));
-			}
+		if (Option.isSome(requestLogAnnotations)) {
+			yield* Ref.update(requestLogAnnotations.value, Struct.assign(annotations));
+		}
 
-			return yield* Effect.annotateLogs(effect, annotations);
-		});
-
-export const requestLogger = <E, R>(
-	httpEffect: Effect.Effect<HttpServerResponse.HttpServerResponse, E, HttpServerRequest.HttpServerRequest | R>,
-) =>
-	Effect.gen(function* () {
-		const request = yield* HttpServerRequest.HttpServerRequest;
-		const path = Array.headNonEmpty(String.split(request.url, "?"));
-
-		const handled = Effect.gen(function* () {
-			const requestLogAnnotations = yield* Ref.make<Record<string, unknown>>({});
-			const startedAt = yield* Clock.currentTimeMillis;
-			const exit = yield* Effect.exit(Effect.provideService(httpEffect, RequestLogAnnotations, requestLogAnnotations));
-			const durationMs = (yield* Clock.currentTimeMillis) - startedAt;
-
-			const [response, cause] = yield* Exit.match(exit, {
-				onFailure: (cause) =>
-					Effect.map(HttpServerError.causeResponse(cause), ([response]) => {
-						const [, unhandled] = HttpServerError.causeResponseStripped(cause);
-
-						return [response, Option.getOrElse(unhandled, () => Cause.empty)] as const;
-					}),
-				onSuccess: (response) => Effect.succeed([response, Cause.empty] as const),
-			});
-
-			const level = Match.value(response.status).pipe(
-				Match.when(
-					(status) => status >= 500,
-					() => "Error" as const,
-				),
-				Match.when(429, () => "Warn" as const),
-				Match.orElse(() => "Info" as const),
-			);
-
-			yield* Effect.logWithLevel(level)("Handled HTTP request", level === "Error" ? cause : Cause.empty).pipe(
-				Effect.annotateLogs(
-					Struct.assign(yield* Ref.get(requestLogAnnotations), {
-						durationMs,
-						httpMethod: request.method,
-						httpPath: path,
-						httpStatus: response.status,
-					}),
-				),
-			);
-
-			return yield* exit;
-		});
-
-		return yield* Option.match(Headers.get(request.headers, "x-real-ip"), {
-			onNone: () => handled,
-			onSome: (clientIp) => Effect.annotateLogs(handled, { clientIp }),
-		});
+		return yield* Effect.annotateLogs(effect, annotations);
 	});
+
+export const requestLogger = Effect.fnUntraced(function* <E, R>(
+	httpEffect: Effect.Effect<HttpServerResponse.HttpServerResponse, E, HttpServerRequest.HttpServerRequest | R>,
+) {
+	const request = yield* HttpServerRequest.HttpServerRequest;
+	const path = Array.headNonEmpty(String.split(request.url, "?"));
+
+	const handled = Effect.gen(function* () {
+		const requestLogAnnotations = yield* Ref.make<Record<string, unknown>>({});
+		const startedAt = yield* Clock.currentTimeMillis;
+		const exit = yield* Effect.exit(Effect.provideService(httpEffect, RequestLogAnnotations, requestLogAnnotations));
+		const durationMs = (yield* Clock.currentTimeMillis) - startedAt;
+
+		const [response, cause] = yield* Exit.match(exit, {
+			onFailure: (cause) =>
+				Effect.map(HttpServerError.causeResponse(cause), ([response]) => {
+					const [, unhandled] = HttpServerError.causeResponseStripped(cause);
+
+					return [response, Option.getOrElse(unhandled, () => Cause.empty)] as const;
+				}),
+			onSuccess: (response) => Effect.succeed([response, Cause.empty] as const),
+		});
+
+		const level = Match.value(response.status).pipe(
+			Match.when(
+				(status) => status >= 500,
+				() => "Error" as const,
+			),
+			Match.when(429, () => "Warn" as const),
+			Match.orElse(() => "Info" as const),
+		);
+
+		yield* Effect.logWithLevel(level)("Handled HTTP request", level === "Error" ? cause : Cause.empty).pipe(
+			Effect.annotateLogs(
+				Struct.assign(yield* Ref.get(requestLogAnnotations), {
+					durationMs,
+					httpMethod: request.method,
+					httpPath: path,
+					httpStatus: response.status,
+				}),
+			),
+		);
+
+		return yield* exit;
+	});
+
+	return yield* Option.match(Headers.get(request.headers, "x-real-ip"), {
+		onNone: () => handled,
+		onSome: (clientIp) => Effect.annotateLogs(handled, { clientIp }),
+	});
+});
