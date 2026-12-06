@@ -20,7 +20,7 @@ export const HomePageNoDeps = Html.component({
 			AsyncResult.match(h.queries.greeting, {
 				onFailure: () => h.p("The greeting couldn't be loaded."),
 				onInitial: () => h.p("Loading…"),
-				onSuccess: ({ value }) => h.p(value),
+				onSuccess: (result) => h.p(result.value),
 			}),
 		),
 });

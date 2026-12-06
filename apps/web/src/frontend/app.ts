@@ -16,12 +16,10 @@ export const App = Html.component({
 }).make({
 	head: () => [Head.titleTemplate((title) => `${title} | pawelblaszczyk.dev`), HtmlHead.lang("en-US")],
 	init: ($) => ({ route: $.props.route }),
-	subscriptions: ({ model }) => [
-		Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
-	],
-	update: ($, message) => AppMessage.match(message, { ChangedRoute: ({ route }) => $.evolve({ route }) }),
-	view: (h, { route }) =>
-		AppRoute.match(route, {
+	subscriptions: ($) => [Router.subscription(AppRoute, $.model.route, (route) => AppMessage.ChangedRoute({ route }))],
+	update: { ChangedRoute: ($, message) => $.evolve({ route: message.route }) },
+	view: (h, model) =>
+		AppRoute.match(model.route, {
 			Home: (route) => HomePage(h, { key: AppRoute.printPath(route) }),
 			NotFound: (route) => NotFoundPage(h, { key: AppRoute.printPath(route) }),
 		}),

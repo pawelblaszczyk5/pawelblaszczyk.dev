@@ -8,7 +8,6 @@ const SERVER_ENVIRONMENT = "server";
 export default defineConfig({
 	build: { outDir: "dist/client" },
 	builder: {
-		// NOTE Runs after the Effect UI plugin has built the client, so the production server gets the built `index.html` as its document template.
 		buildApp: async (builder) => {
 			const serverEnvironment = builder.environments[SERVER_ENVIRONMENT];
 
