@@ -6,7 +6,8 @@ import { createRule } from "#src/utils.js";
 
 const NOTE_PATTERN = /^ NOTE \S/u;
 const TODO_PATTERN = /^ TODO \[(?<date>\d{4}-\d{2}-\d{2})\] \S/u;
-const LINE_DIRECTIVE_PATTERN = /^ (?:eslint-disable-next-line|@ts-expect-error|prettier-ignore|cspell:[a-z-]+)(?: |$)/u;
+const LINE_DIRECTIVE_PATTERN =
+	/^ (?:eslint-disable-next-line|@ts-expect-error|@effect-diagnostics-next-line|prettier-ignore|cspell:[a-z-]+)(?: |$)/u;
 const BLOCK_DIRECTIVE_PATTERN = /^ eslint-(?:disable|enable) /u;
 const EMBEDDED_LANGUAGE_PATTERN = /^ (?:js|ts|tsx) $/u;
 
@@ -67,7 +68,7 @@ export const rule = createRule({
 			expiredTodo:
 				"This TODO expired on {{date}}. Do the planned work and remove the comment, or move the date if the work is still planned.",
 			invalidComment:
-				"Use one of the allowed comment forms: `// NOTE <text>` for essential context the code can't express, `// TODO [YYYY-MM-DD] <text>` for planned work, JSDoc (`/** ... */`), or a tooling directive (`eslint-disable`, `@ts-expect-error`, `cspell:`, `prettier-ignore`, or an embedded language tag such as `/* ts */`). Write NOTE and TODO in uppercase after a single space, without a colon. Before adding a NOTE, check whether a clearer name, type or structure makes it unnecessary.",
+				"Use one of the allowed comment forms: `// NOTE <text>` for essential context the code can't express, `// TODO [YYYY-MM-DD] <text>` for planned work, JSDoc (`/** ... */`), or a tooling directive (`eslint-disable`, `@ts-expect-error`, `@effect-diagnostics-next-line`, `cspell:`, `prettier-ignore`, or an embedded language tag such as `/* ts */`). Write NOTE and TODO in uppercase after a single space, without a colon. Before adding a NOTE, check whether a clearer name, type or structure makes it unnecessary.",
 			invalidTodoDate:
 				"`{{date}}` isn't a valid calendar date. Use the `YYYY-MM-DD` format, e.g. `// TODO [2027-01-15] Remove the legacy endpoint`.",
 		},
