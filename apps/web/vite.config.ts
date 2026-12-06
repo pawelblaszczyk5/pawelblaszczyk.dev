@@ -25,6 +25,6 @@ export default defineConfig({
 			consumer: "server",
 		},
 	},
-	plugins: [effectUi({ entry: "/src/entry.server.ts" }), DevToolsVite.plugin({ dispatch: true })],
+	plugins: [effectUi({ entry: "/src/entry.server.ts" }), DevToolsVite.plugin({ dispatch: true, port: 9_301 })],
 	server: { port: 9_300, strictPort: true },
 });

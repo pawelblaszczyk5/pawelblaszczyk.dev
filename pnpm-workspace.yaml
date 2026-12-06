@@ -18,7 +18,6 @@ catalog:
   "@effect/tsgo": ^0.74.4
   "@effect/platform-browser": ^4.2.0
   "@effect/platform-node": ^4.2.0
-  "@effect/platform-node-shared": ^4.2.0
   "@effect/sql-pg": ^4.2.0
   "@effect/ui-devtools": ^4.2.0
   "@effect/vitest": ^4.2.0
