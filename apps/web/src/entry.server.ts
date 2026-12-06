@@ -5,8 +5,8 @@ import { Router } from "effect/ui";
 import { HtmlServer } from "effect/ui/html";
 import { document } from "virtual:effect/ui/document";
 
-import { ServerObservability } from "#src/backend/observability.js";
-import { RpcHandlers, RpcRoutes } from "#src/backend/rpc.js";
+import { ServerObservability } from "#src/backend/modules/observability/mod.js";
+import { RpcHandlers, RpcRoutes } from "#src/backend/rpc/mod.js";
 import { App } from "#src/frontend/app.js";
 import { AppRoute } from "#src/frontend/routes.js";
 import { WebRpcClient } from "#src/frontend/rpc-client.js";

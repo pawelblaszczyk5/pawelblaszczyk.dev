@@ -4,7 +4,7 @@ import { HttpRouter, HttpStaticServer } from "effect/http";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 
-import { requestLogger } from "#src/backend/observability.js";
+import { requestLogger } from "#src/backend/modules/observability/mod.js";
 import App from "#src/entry.server.js";
 
 const CLIENT_DIRECTORY = fileURLToPath(new URL("../client", import.meta.url));
