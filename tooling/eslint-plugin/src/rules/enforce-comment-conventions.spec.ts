@@ -22,6 +22,10 @@ ruleTester.run("enforce-comment-conventions", rule, {
 			code: "/* eslint-disable no-console -- reason */\nconsole.log(1);\n/* eslint-enable no-console -- reason */",
 		},
 		{ name: "allows TypeScript directives", code: "// @ts-expect-error - untyped module\nimport value from 'module';" },
+		{
+			name: "allows Effect diagnostics directives",
+			code: "// @effect-diagnostics-next-line strictEffectProvide:off -- per-request layer\nconst value = provide(layer);",
+		},
 		{ name: "allows cspell directives", code: "// cspell:ignore pawelblaszczyk\n// cspell:disable\nconst value = 1;" },
 		{ name: "allows prettier directives", code: "// prettier-ignore\nconst value = [1,2];" },
 		{ name: "allows embedded language tags", code: "const code = /* ts */ `const value = 1;`;" },
