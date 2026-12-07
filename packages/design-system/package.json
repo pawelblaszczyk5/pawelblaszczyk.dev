@@ -9,6 +9,10 @@
 	"exports": {
 		"./reset.css": "./src/reset.css",
 		"./icons-spritesheet.svg": "./src/icons-spritesheet.svg",
+		"./primitives/*": {
+			"types": "./dist/src/primitives/*/mod.d.ts",
+			"default": "./dist/src/primitives/*/mod.js"
+		},
 		"./styles/*": {
 			"types": "./dist/src/styles/*.d.ts",
 			"default": "./dist/src/styles/*.js"
