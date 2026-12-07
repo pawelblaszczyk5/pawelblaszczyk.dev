@@ -31,11 +31,15 @@ export const HomePageNoDeps = Html.component({
 			.attrs(stylex.attrs(styles.root))
 			.children(
 				h.h1.attrs(stylex.attrs(typography[8], styles.heading)).children("pawelblaszczyk.dev"),
-				AsyncResult.match(h.queries.greeting, {
-					onFailure: () => h.p.attrs(stylex.attrs(styles.greeting)).children("The greeting couldn't be loaded."),
-					onInitial: () => h.p.attrs(stylex.attrs(styles.greeting)).children("Loading…"),
-					onSuccess: (result) => h.p.attrs(stylex.attrs(styles.greeting)).children(result.value),
-				}),
+				h.p
+					.attrs(stylex.attrs(styles.greeting))
+					.children(
+						AsyncResult.match(h.queries.greeting, {
+							onFailure: () => "The greeting couldn't be loaded.",
+							onInitial: () => "Loading…",
+							onSuccess: (result) => result.value,
+						}),
+					),
 			),
 });
 
