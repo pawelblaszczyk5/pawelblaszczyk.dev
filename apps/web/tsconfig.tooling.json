@@ -1,5 +1,5 @@
 {
 	"extends": "@pawelblaszczyk.dev/typescript-config/node-no-build",
 	"compilerOptions": { "types": ["node"] },
-	"include": ["vite.config.ts"]
+	"include": ["vite.config.ts", "lingui.config.ts"]
 }

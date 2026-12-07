@@ -64,6 +64,7 @@ overrides:
 
 patchedDependencies:
   "@stylexjs/stylex@0.19.2": patches/@stylexjs__stylex.patch
+  effect@4.2.0: patches/effect.patch
   prettier-plugin-sql@0.20.0: patches/prettier-plugin-sql.patch
 
 permissions:
