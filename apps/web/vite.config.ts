@@ -1,4 +1,5 @@
 import { DevToolsVite } from "@effect/ui-devtools/node";
+import { lingui } from "@lingui/vite-plugin";
 import babel from "@rolldown/plugin-babel";
 // @ts-expect-error - untyped module
 import stylexPostcssPlugin from "@stylexjs/postcss-plugin";
@@ -59,7 +60,8 @@ export default defineConfig((environment) => {
 			},
 		},
 		plugins: [
-			babel({ plugins: [stylexBabelPlugin] }),
+			babel({ plugins: [["@lingui/babel-plugin-lingui-macro", {}], stylexBabelPlugin] }),
+			lingui({ failOnCompileError: true, failOnMissing: environment.command === "build" }),
 			HtmlServerVite.plugin({ entry: "/src/entry.server.ts" }),
 			FontaineTransform.vite({ fallbacks: {} }),
 			DevToolsVite.plugin({ dispatch: true, port: 9_301 }),

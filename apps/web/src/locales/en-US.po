@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-07 18:56+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en-US\n"
+
+#: src/frontend/pages/home-page.ts:29
+msgid "Home"
+msgstr "Home"
+
+#: src/frontend/pages/home-page.ts:41
+msgid "The greeting couldn't be loaded."
+msgstr "The greeting couldn't be loaded."
+
+#: src/frontend/pages/home-page.ts:42
+msgid "Loading…"
+msgstr "Loading…"
+
+#: src/frontend/pages/not-found-page.ts:21
+#: src/frontend/pages/not-found-page.ts:27
+msgid "Page not found"
+msgstr "Page not found"

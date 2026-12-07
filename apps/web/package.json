@@ -9,6 +9,7 @@
 	"scripts": {
 		"build": "vite build",
 		"dev": "wait-on tcp:9308 && varlock run -- vite dev",
+		"extract-translations": "lingui extract",
 		"lint": "eslint",
 		"lint:fix": "eslint --fix",
 		"preview": "wait-on tcp:9308 && NODE_ENV=production varlock run -- node dist/server/server.js",
@@ -16,6 +17,7 @@
 	},
 	"dependencies": {
 		"@effect/platform-node": "catalog:",
+		"@lingui/core": "catalog:",
 		"@pawelblaszczyk.dev/design-system": "workspace:",
 		"@stylexjs/stylex": "catalog:",
 		"effect": "catalog:"
@@ -26,6 +28,10 @@
 		"@effect/ui-devtools": "catalog:",
 		"@fontsource-variable/geist": "catalog:",
 		"@fontsource-variable/geist-mono": "catalog:",
+		"@lingui/babel-plugin-lingui-macro": "catalog:",
+		"@lingui/cli": "catalog:",
+		"@lingui/conf": "catalog:",
+		"@lingui/vite-plugin": "catalog:",
 		"@pawelblaszczyk.dev/eslint-config": "workspace:",
 		"@pawelblaszczyk.dev/typescript-config": "workspace:",
 		"@rolldown/plugin-babel": "catalog:",
