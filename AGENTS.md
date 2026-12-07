@@ -25,6 +25,8 @@
 - Treat the need for explanatory comments as a signal to reconsider code readability. Before adding one, look for ways to make the logic self-explanatory through clearer naming, simpler control flow, or explicit domain concepts.
 - During self-review, revisit dense expressions and comments that merely describe what the code does. Prefer improving the implementation over explaining unnecessary complexity. Keep comments for important reasoning or context that code cannot express clearly.
 - Avoid unnecessary destructuring. Prefer accessing properties through their objects to preserve context and readability.
+- Define functions that return an Effect with `Effect.fn`, or `Effect.fnUntraced` for helpers that shouldn't create a span, instead of arrow functions returning `Effect.gen`.
+- Express durations with explicit `Duration` constructors such as `Duration.minutes(1)`, not strings or bare numbers.
 
 ## Workflow
 
