@@ -2,7 +2,7 @@ name: "pawelblaszczyk.dev"
 
 services:
   otel-lgtm:
-    image: grafana/otel-lgtm:0.41.2
+    image: grafana/otel-lgtm:0.44.0
     restart: unless-stopped
     ports:
       - 9308:4318

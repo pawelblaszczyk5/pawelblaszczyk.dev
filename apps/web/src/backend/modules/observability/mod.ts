@@ -23,7 +23,7 @@ import { Otlp, OtlpSerialization } from "effect/observability";
 
 const railwayJsonLogger = Logger.make((options) => {
 	const structured = Logger.formatStructured.log(options);
-	const span = Context.getOption(options.fiber.context, Tracer.ParentSpan);
+	const span = Context.getOrUndefined(options.fiber.context, Tracer.ParentSpan);
 	const [message, ...details] = Array.ensure(structured.message);
 
 	return Formatter.formatJson(
@@ -32,9 +32,9 @@ const railwayJsonLogger = Logger.make((options) => {
 			details: Array.isReadonlyArrayNonEmpty(details) ? details : undefined,
 			level: String.toLowerCase(structured.level),
 			message: Predicate.isString(message) ? message : Formatter.formatJson(message),
-			spanId: Option.getOrUndefined(Option.map(span, (span) => span.spanId)),
+			spanId: span?.spanId,
 			timestamp: structured.timestamp,
-			traceId: Option.getOrUndefined(Option.map(span, (span) => span.traceId)),
+			traceId: span?.traceId,
 		}),
 	);
 }).pipe(Logger.withConsoleLog);
@@ -96,16 +96,21 @@ export const requestLogger = Effect.fnUntraced(function* <E, R>(
 	const handled = Effect.gen(function* () {
 		const requestLogAnnotations = yield* Ref.make<Record<string, unknown>>({});
 		const startedAt = yield* Clock.currentTimeMillis;
-		const exit = yield* Effect.exit(Effect.provideService(httpEffect, RequestLogAnnotations, requestLogAnnotations));
+		const exit = yield* httpEffect.pipe(
+			Effect.provideService(RequestLogAnnotations, requestLogAnnotations),
+			Effect.exit,
+		);
 		const durationMs = (yield* Clock.currentTimeMillis) - startedAt;
 
 		const [response, cause] = yield* Exit.match(exit, {
 			onFailure: (cause) =>
-				Effect.map(HttpServerError.causeResponse(cause), ([response]) => {
-					const [, unhandled] = HttpServerError.causeResponseStripped(cause);
+				HttpServerError.causeResponse(cause).pipe(
+					Effect.map(([response]) => {
+						const [, unhandled] = HttpServerError.causeResponseStripped(cause);
 
-					return [response, Option.getOrElse(unhandled, () => Cause.empty)] as const;
-				}),
+						return [response, Option.getOrElse(unhandled, () => Cause.empty)] as const;
+					}),
+				),
 			onSuccess: (response) => Effect.succeed([response, Cause.empty] as const),
 		});
 

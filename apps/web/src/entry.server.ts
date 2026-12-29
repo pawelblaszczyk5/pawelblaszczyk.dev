@@ -13,7 +13,7 @@ import { WebRpcClient } from "#src/frontend/rpc-client.js";
 import { WebRpcs } from "#src/shared/rpc.js";
 
 // NOTE Server rendering calls the RPC handlers in-process, without a network round trip.
-const InProcessRpcClient = Layer.effect(WebRpcClient, RpcTest.makeClient(WebRpcs)).pipe(Layer.provide(RpcHandlers));
+const InProcessRpcClient = RpcTest.makeClient(WebRpcs).pipe(Layer.effect(WebRpcClient), Layer.provide(RpcHandlers));
 
 const render = HtmlServer.renderToHtml(App, Router.props(AppRoute), { budget: Duration.millis(300) });
 
