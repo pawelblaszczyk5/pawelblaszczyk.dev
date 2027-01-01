@@ -19,7 +19,7 @@ msgstr "The greeting couldn't be loaded."
 msgid "Loading…"
 msgstr "Loading…"
 
-#: src/frontend/pages/not-found-page.ts:21
 #: src/frontend/pages/not-found-page.ts:27
+#: src/frontend/pages/not-found-page.ts:35
 msgid "Page not found"
 msgstr "Page not found"

@@ -30,7 +30,7 @@ export default defineConfig((environment) => {
 	];
 
 	return {
-		build: { outDir: "dist/client" },
+		build: { assetsInlineLimit: 0, outDir: "dist/client" },
 		builder: {
 			buildApp: async (builder) => {
 				const serverEnvironment = builder.environments[SERVER_ENVIRONMENT];
