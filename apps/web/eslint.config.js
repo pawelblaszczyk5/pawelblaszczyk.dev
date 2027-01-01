@@ -2,6 +2,7 @@ import { defineConfig } from "eslint/config";
 
 import core from "@pawelblaszczyk.dev/eslint-config/core";
 import node from "@pawelblaszczyk.dev/eslint-config/node";
+import stylex from "@pawelblaszczyk.dev/eslint-config/stylex";
 
 const restrictImports = (files, restricted) => ({
 	files,
@@ -22,6 +23,7 @@ export default defineConfig({
 	extends: [
 		core,
 		node,
+		stylex,
 		restrictImports(["src/frontend/**"], ["backend"]),
 		restrictImports(["src/backend/**"], ["frontend"]),
 		restrictImports(["src/shared/**"], ["frontend", "backend"]),
