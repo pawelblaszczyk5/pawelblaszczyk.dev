@@ -7,6 +7,7 @@ import { Predicate } from "effect";
 import * as HtmlServerVite from "effect/ui/html/HtmlServerVite";
 import { FontaineTransform } from "fontaine";
 import { defineConfig } from "vite";
+import devtoolsJson from "vite-plugin-devtools-json";
 
 import { env } from "@pawelblaszczyk.dev/design-system/stylex-env";
 
@@ -59,11 +60,13 @@ export default defineConfig((environment) => {
 				consumer: "server",
 			},
 		},
+		optimizeDeps: { include: ["@effect/ui-devtools"] },
 		plugins: [
 			babel({ plugins: [["@lingui/babel-plugin-lingui-macro", {}], stylexBabelPlugin] }),
 			lingui({ failOnCompileError: true, failOnMissing: environment.command === "build" }),
 			HtmlServerVite.plugin({ entry: "/src/entry.server.ts" }),
 			FontaineTransform.vite({ fallbacks: {} }),
+			devtoolsJson(),
 			DevToolsVite.plugin({ dispatch: true, port: 9_301 }),
 		],
 		server: { port: 9_300, strictPort: true },

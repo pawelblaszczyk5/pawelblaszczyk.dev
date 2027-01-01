@@ -32,9 +32,15 @@ const railwayJsonLogger = Logger.make((options) => {
 			details: Array.isReadonlyArrayNonEmpty(details) ? details : undefined,
 			level: String.toLowerCase(structured.level),
 			message: Predicate.isString(message) ? message : Formatter.formatJson(message),
-			spanId: Option.getOrUndefined(Option.map(span, (span) => span.spanId)),
+			spanId: span.pipe(
+				Option.map((span) => span.spanId),
+				Option.getOrUndefined,
+			),
 			timestamp: structured.timestamp,
-			traceId: Option.getOrUndefined(Option.map(span, (span) => span.traceId)),
+			traceId: span.pipe(
+				Option.map((span) => span.traceId),
+				Option.getOrUndefined,
+			),
 		}),
 	);
 }).pipe(Logger.withConsoleLog);
@@ -96,16 +102,21 @@ export const requestLogger = Effect.fnUntraced(function* <E, R>(
 	const handled = Effect.gen(function* () {
 		const requestLogAnnotations = yield* Ref.make<Record<string, unknown>>({});
 		const startedAt = yield* Clock.currentTimeMillis;
-		const exit = yield* Effect.exit(Effect.provideService(httpEffect, RequestLogAnnotations, requestLogAnnotations));
+		const exit = yield* httpEffect.pipe(
+			Effect.provideService(RequestLogAnnotations, requestLogAnnotations),
+			Effect.exit,
+		);
 		const durationMs = (yield* Clock.currentTimeMillis) - startedAt;
 
 		const [response, cause] = yield* Exit.match(exit, {
 			onFailure: (cause) =>
-				Effect.map(HttpServerError.causeResponse(cause), ([response]) => {
-					const [, unhandled] = HttpServerError.causeResponseStripped(cause);
+				HttpServerError.causeResponse(cause).pipe(
+					Effect.map(([response]) => {
+						const [, unhandled] = HttpServerError.causeResponseStripped(cause);
 
-					return [response, Option.getOrElse(unhandled, () => Cause.empty)] as const;
-				}),
+						return [response, Option.getOrElse(unhandled, () => Cause.empty)] as const;
+					}),
+				),
 			onSuccess: (response) => Effect.succeed([response, Cause.empty] as const),
 		});
 
@@ -118,9 +129,11 @@ export const requestLogger = Effect.fnUntraced(function* <E, R>(
 			Match.orElse(() => "Info" as const),
 		);
 
+		const annotations = yield* Ref.get(requestLogAnnotations);
+
 		yield* Effect.logWithLevel(level)("Handled HTTP request", level === "Error" ? cause : Cause.empty).pipe(
 			Effect.annotateLogs(
-				Struct.assign(yield* Ref.get(requestLogAnnotations), {
+				Struct.assign(annotations, {
 					durationMs,
 					httpMethod: request.method,
 					httpPath: path,

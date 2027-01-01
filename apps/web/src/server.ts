@@ -1,6 +1,7 @@
 import { NodeHttpServer, NodeRuntime } from "@effect/platform-node";
 import { Array, Config, Effect, FileSystem, Layer, Path } from "effect";
 import { HttpRouter, HttpStaticServer } from "effect/http";
+// @effect-diagnostics-next-line nodeBuiltinImport:off -- NodeHttpServer.layerConfig requires a Node HTTP server factory.
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 

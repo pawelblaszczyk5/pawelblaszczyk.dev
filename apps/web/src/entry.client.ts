@@ -16,6 +16,7 @@ if (Predicate.isNull(root) || Predicate.isUndefined(state)) {
 	throw new TypeError("Server-rendered root and state must be present in the document");
 }
 
+// @effect-diagnostics-next-line globalJson:off -- Effect UI serializes the hydration state into the document.
 HtmlHydrate.hydrate(App, Router.props(AppRoute), root, JSON.parse(state) as Renderer.State).pipe(
 	Layer.provide([BrowserRouter.layer({ routes: AppRoute }), WebRpcClient.layerHttp]),
 	Layer.provide(FetchHttpClient.layer),
