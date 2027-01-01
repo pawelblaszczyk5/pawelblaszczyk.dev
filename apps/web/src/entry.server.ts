@@ -1,4 +1,4 @@
-import { Array, Duration, Effect, Layer, Option } from "effect";
+import { Array, Duration, Effect, Layer, Option, Predicate, Stream } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 import { RpcTest } from "effect/rpc";
 import { Router } from "effect/ui";
@@ -15,7 +15,10 @@ import { WebRpcs } from "#src/shared/rpc.js";
 // NOTE Server rendering calls the RPC handlers in-process, without a network round trip.
 const InProcessRpcClient = RpcTest.makeClient(WebRpcs).pipe(Layer.effect(WebRpcClient), Layer.provide(RpcHandlers));
 
-const render = HtmlServer.renderToHtml(App, Router.props(AppRoute), { budget: Duration.millis(300) });
+const render = HtmlServer.renderToStream(App, Router.props(AppRoute), {
+	budget: Duration.millis(100),
+	deadline: Duration.seconds(3),
+});
 
 const Pages = Layer.effectDiscard(
 	Effect.gen(function* () {
@@ -41,16 +44,20 @@ const Pages = Layer.effectDiscard(
 					});
 				}
 
+				const routerContext = yield* Layer.build(Router.static({ routes: AppRoute, url: request.url }));
 				const rendered = yield* render.pipe(
-					// @effect-diagnostics-next-line strictEffectProvide:off -- the Router is per request, as in Effect UI's own `layerHttp`
-					Effect.provide(Router.static({ routes: AppRoute, url: request.url })),
+					Effect.provideContext(routerContext),
 					Effect.provideService(WebRpcClient, rpcClient),
 				);
 
-				return HttpServerResponse.text(document(rendered), {
-					contentType: "text/html",
-					status: resolved.value.notFound ? 404 : 200,
-				});
+				const html = document(rendered);
+				const options = { contentType: "text/html", status: resolved.value.notFound ? 404 : 200 };
+
+				if (Predicate.isUndefined(rendered.state["~pending"])) {
+					return HttpServerResponse.text(html, options);
+				}
+
+				return HttpServerResponse.stream(Stream.encodeText(HtmlServer.streamDocument(html, rendered.late)), options);
 			}),
 		);
 	}),

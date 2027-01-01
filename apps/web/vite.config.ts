@@ -60,6 +60,7 @@ export default defineConfig((environment) => {
 				consumer: "server",
 			},
 		},
+		optimizeDeps: { include: ["@effect/ui-devtools"] },
 		plugins: [
 			babel({ plugins: [["@lingui/babel-plugin-lingui-macro", {}], stylexBabelPlugin] }),
 			lingui({ failOnCompileError: true, failOnMissing: environment.command === "build" }),
