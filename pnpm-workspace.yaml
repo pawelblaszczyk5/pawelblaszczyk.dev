@@ -1,4 +1,4 @@
-# cspell:ignore esbuild, unrs, msgpackr, vitest, subdeps, dedupe, estree, micromark, katex
+# cspell:ignore esbuild, unrs, msgpackr, vitest, subdeps, dedupe, estree
 packages:
   - apps/*
   - packages/*
@@ -58,7 +58,6 @@ lockfile:
 
 overrides:
   eslint-import-resolver-typescript>eslint-plugin-import: "-"
-  "micromark-extension-math>katex@<0.18.2": ^0.19.4
   "@typescript-eslint/typescript-estree>@typescript/native:peer": "-"
 
 patchedDependencies:

@@ -23,7 +23,7 @@ import { Otlp, OtlpSerialization } from "effect/observability";
 
 const railwayJsonLogger = Logger.make((options) => {
 	const structured = Logger.formatStructured.log(options);
-	const span = Context.getOrUndefined(options.fiber.context, Tracer.ParentSpan);
+	const span = Context.getOption(options.fiber.context, Tracer.ParentSpan);
 	const [message, ...details] = Array.ensure(structured.message);
 
 	return Formatter.formatJson(
@@ -32,9 +32,15 @@ const railwayJsonLogger = Logger.make((options) => {
 			details: Array.isReadonlyArrayNonEmpty(details) ? details : undefined,
 			level: String.toLowerCase(structured.level),
 			message: Predicate.isString(message) ? message : Formatter.formatJson(message),
-			spanId: span?.spanId,
+			spanId: span.pipe(
+				Option.map((span) => span.spanId),
+				Option.getOrUndefined,
+			),
 			timestamp: structured.timestamp,
-			traceId: span?.traceId,
+			traceId: span.pipe(
+				Option.map((span) => span.traceId),
+				Option.getOrUndefined,
+			),
 		}),
 	);
 }).pipe(Logger.withConsoleLog);
