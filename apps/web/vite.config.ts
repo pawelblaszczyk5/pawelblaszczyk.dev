@@ -4,6 +4,7 @@ import babel from "@rolldown/plugin-babel";
 import stylexPostcssPlugin from "@stylexjs/postcss-plugin";
 import { Predicate } from "effect";
 import * as HtmlServerVite from "effect/ui/html/HtmlServerVite";
+import { FontaineTransform } from "fontaine";
 import { defineConfig } from "vite";
 
 import { env } from "@pawelblaszczyk.dev/design-system/stylex-env";
@@ -60,6 +61,7 @@ export default defineConfig((environment) => {
 		plugins: [
 			babel({ plugins: [stylexBabelPlugin] }),
 			HtmlServerVite.plugin({ entry: "/src/entry.server.ts" }),
+			FontaineTransform.vite({ fallbacks: {} }),
 			DevToolsVite.plugin({ dispatch: true, port: 9_301 }),
 		],
 		server: { port: 9_300, strictPort: true },

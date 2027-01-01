@@ -1,3 +1,6 @@
+// cspell:ignore wght
+
+import geistLatinUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2";
 import { Schema } from "effect";
 import { Head, Router, UiSchema } from "effect/ui";
 import { Html, HtmlHead } from "effect/ui/html";
@@ -14,7 +17,11 @@ export const App = Html.component({
 	name: "App",
 	props: Schema.Struct({ route: AppRoute }),
 }).make({
-	head: () => [Head.titleTemplate((title) => `${title} | pawelblaszczyk.dev`), HtmlHead.lang("en-US")],
+	head: () => [
+		Head.titleTemplate((title) => `${title} | pawelblaszczyk.dev`),
+		HtmlHead.lang("en-US"),
+		HtmlHead.link({ as: "font", crossorigin: "anonymous", href: geistLatinUrl, rel: "preload", type: "font/woff2" }),
+	],
 	init: ($) => ({ route: $.props.route }),
 	subscriptions: ($) => [Router.subscription(AppRoute, $.model.route, (route) => AppMessage.ChangedRoute({ route }))],
 	update: { ChangedRoute: ($, message) => $.evolve({ route: message.route }) },
