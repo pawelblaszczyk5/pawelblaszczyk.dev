@@ -3,31 +3,26 @@ name: ui
 description: Use when creating or modifying frontend UI, components, interactions, or state.
 ---
 
-# General
+# Effect UI
 
-- Follow modern React practices, especially Suspense and transitions for asynchronous rendering and responsive interactions. React Compiler is enabled; avoid manual memoization by default.
-- Use React Aria Components for accessible primitives, shared design system components, and StyleX with design system tokens.
+- The frontend uses Effect UI (`effect/ui`). Its guides ship with the package in its `ai-docs`. It provides guidance for all aspects of the framework. Always read it and follow their conventions unless this skill says otherwise, and check them before inventing a pattern.
+- Use Effect UI Kit for accessible primitives, shared design system components, and StyleX with design system tokens.
 - Avoid changing the design system unless requested. Discuss necessary deviations or blockers before proceeding.
 - Inspect existing UI and code patterns before implementing. Maintain visual and behavioral consistency.
 - Keep DOM structure minimal; avoid unnecessary wrappers.
 
 # Components and styling
 
-- Keep components small, simple, and presentation-focused. Component logic should primarily derive UI from props, state, and atoms, with minimal application logic.
-- Prefer composable components with low abstraction levels. Extract cohesive UI sections even when they aren't reusable.
-- Prefer sharing components over sharing StyleX styles.
-- Each component should have its own `stylex.create` declaration, even when multiple components live in the same file.
+- Keep components small, simple, and presentation-focused. Views derive UI from props, the Model, queries, and shared values; logic beyond that belongs in `update`, Commands, or services.
+- Prefer sharing components and view functions over sharing StyleX styles. Each component or view function gets its own `stylex.create` declaration.
 
-# State and Effect
+# State and data
 
-- Keep state where it belongs: backend for authoritative data, URL for navigational state, and React for ephemeral UI state. Avoid duplicating state unnecessarily.
-- Effect is used throughout the frontend. Prefer its data types, pattern matching, and standard library utilities when they improve clarity.
-- Use Effect Atoms for reactive state and backend API access through HttpApiClient, including mutations. Use Reactivity keys for query invalidation.
-- Atoms share an application-wide registry through context, also accessible in React Router loaders, actions, and middleware.
-- Use Effect services exposed through module-specific Atom runtimes for substantial application logic or shared state that doesn't belong in individual components.
+- Keep state where it belongs: the backend for authoritative data, the route for navigational state, and the Model for ephemeral UI state. Don't copy queries or shared values into the Model.
 - Avoid introducing services or shared state mechanisms for simple local UI concerns.
 
 # Quality and interactions
 
-- Favor type-safe implementations that provide strong confidence through linting and typechecking. Add focused tests for behavior that types cannot adequately verify.
+- Favor type-safe implementations that provide strong confidence through linting and typechecking.
+- Check server rendering and hydration for UI changes: the server-rendered HTML and the hydrated page must match.
 - Make interactions feel responsive with subtle motion and clear feedback, including hover, selection, overlays, and disclosure transitions. Respect reduced-motion preferences.
