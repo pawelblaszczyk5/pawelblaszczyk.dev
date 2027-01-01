@@ -129,9 +129,11 @@ export const requestLogger = Effect.fnUntraced(function* <E, R>(
 			Match.orElse(() => "Info" as const),
 		);
 
+		const annotations = yield* Ref.get(requestLogAnnotations);
+
 		yield* Effect.logWithLevel(level)("Handled HTTP request", level === "Error" ? cause : Cause.empty).pipe(
 			Effect.annotateLogs(
-				Struct.assign(yield* Ref.get(requestLogAnnotations), {
+				Struct.assign(annotations, {
 					durationMs,
 					httpMethod: request.method,
 					httpPath: path,
