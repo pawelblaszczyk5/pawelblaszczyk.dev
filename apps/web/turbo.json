@@ -4,6 +4,8 @@
 	"tasks": {
 		"dev": { "persistent": true, "with": ["@pawelblaszczyk.dev/environment#dev"] },
 		"preview": { "persistent": true, "with": ["@pawelblaszczyk.dev/environment#preview"] },
-		"typecheck": { "outputs": ["node_modules/.cache/tsc/"] }
+		"typecheck": { "outputs": ["node_modules/.cache/tsc/"] },
+		"build": { "inputs": ["$TURBO_DEFAULT$", "!src/locales/**", { "mode": "jit", "globs": ["src/locales/**"] }] },
+		"extract-translations": { "cache": false, "inputs": ["$TURBO_DEFAULT$", "!src/locales/**"] }
 	}
 }

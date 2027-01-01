@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro";
 import stylex from "@stylexjs/stylex";
 import { Schema } from "effect";
 import { AsyncResult } from "effect/reactivity";
@@ -9,6 +10,7 @@ import { color } from "@pawelblaszczyk.dev/design-system/theme/color.stylex";
 import { font } from "@pawelblaszczyk.dev/design-system/theme/font.stylex";
 import { spacing } from "@pawelblaszczyk.dev/design-system/theme/spacing.stylex";
 
+import { I18nProvider } from "#src/frontend/i18n.js";
 import { GetGreeting } from "#src/frontend/queries/get-greeting.js";
 
 const styles = stylex.create({
@@ -22,8 +24,9 @@ export const HomePageNoDeps = Html.component({
 	model: Schema.Struct({}),
 	name: "HomePage",
 	queries: { greeting: { args: () => ({}), query: GetGreeting } },
+	reads: { i18n: I18nProvider },
 }).make({
-	head: () => [Head.title("Home")],
+	head: ($) => [Head.title($.reads.i18n._(msg`Home`))],
 	init: () => ({}),
 	update: ($) => $.model,
 	view: (h) =>
@@ -35,8 +38,8 @@ export const HomePageNoDeps = Html.component({
 					.attrs(stylex.attrs(styles.greeting))
 					.children(
 						AsyncResult.match(h.queries.greeting, {
-							onFailure: () => "The greeting couldn't be loaded.",
-							onInitial: () => "Loading…",
+							onFailure: () => h.reads.i18n._(msg`The greeting couldn't be loaded.`),
+							onInitial: () => h.reads.i18n._(msg`Loading…`),
 							onSuccess: (result) => result.value,
 						}),
 					),

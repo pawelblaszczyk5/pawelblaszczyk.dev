@@ -1,6 +1,7 @@
 import { defineConfig } from "eslint/config";
 
 import core from "@pawelblaszczyk.dev/eslint-config/core";
+import lingui from "@pawelblaszczyk.dev/eslint-config/lingui";
 import node from "@pawelblaszczyk.dev/eslint-config/node";
 import stylex from "@pawelblaszczyk.dev/eslint-config/stylex";
 
@@ -24,6 +25,7 @@ export default defineConfig({
 		core,
 		node,
 		stylex,
+		lingui,
 		restrictImports(["src/frontend/**"], ["backend"]),
 		restrictImports(["src/backend/**"], ["frontend"]),
 		restrictImports(["src/shared/**"], ["frontend", "backend"]),

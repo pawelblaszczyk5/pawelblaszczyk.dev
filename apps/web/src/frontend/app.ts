@@ -5,6 +5,7 @@ import { Schema } from "effect";
 import { Head, Router, UiSchema } from "effect/ui";
 import { Html, HtmlHead } from "effect/ui/html";
 
+import { I18nProvider } from "#src/frontend/i18n.js";
 import { HomePage } from "#src/frontend/pages/home-page.js";
 import { NotFoundPage } from "#src/frontend/pages/not-found-page.js";
 import { AppRoute } from "#src/frontend/routes.js";
@@ -19,15 +20,18 @@ export const App = Html.component({
 }).make({
 	head: () => [
 		Head.titleTemplate((title) => `${title} | pawelblaszczyk.dev`),
-		HtmlHead.lang("en-US"),
 		HtmlHead.link({ as: "font", crossorigin: "anonymous", href: geistLatinUrl, rel: "preload", type: "font/woff2" }),
 	],
 	init: ($) => ({ route: $.props.route }),
 	subscriptions: ($) => [Router.subscription(AppRoute, $.model.route, (route) => AppMessage.ChangedRoute({ route }))],
 	update: { ChangedRoute: ($, message) => $.evolve({ route: message.route }) },
 	view: (h, model) =>
-		AppRoute.match(model.route, {
-			Home: (route) => HomePage(h, { key: AppRoute.printPath(route) }),
-			NotFound: (route) => NotFoundPage(h, { key: AppRoute.printPath(route) }),
+		I18nProvider(h, {
+			props: { locale: "en-US" },
+			view: () =>
+				AppRoute.match(model.route, {
+					Home: (route) => HomePage(h, { key: AppRoute.printPath(route) }),
+					NotFound: (route) => NotFoundPage(h, { key: AppRoute.printPath(route) }),
+				}),
 		}),
 });

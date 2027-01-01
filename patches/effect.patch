@@ -1,0 +1,137 @@
+diff --git a/dist/ui/Component.d.ts b/dist/ui/Component.d.ts
+index 2cd688b1f4d70495cec6889134566bee44992d60..795ceb5bf5554180a3374c6c78ceaf63a3b38432 100644
+--- a/dist/ui/Component.d.ts
++++ b/dist/ui/Component.d.ts
+@@ -2107,7 +2107,7 @@ export interface Definition<Name extends string, Props, Model, Msg, Events, V ex
+         readonly init: ($: Init<Model, Msg, Events, Props>) => UI;
+         readonly update: (($: Update<Model, Msg, Events, Props, L, Msg, SR, Rp>, msg: Msg) => U) | (UpdateRecord<Model, Msg, Events, Props, L, SR, UR, Rp> & DispatchedByTag<Msg>);
+         readonly subscriptions?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<Sub | false | null | undefined>) | undefined;
+-        readonly head?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<View.HeadEntry<never>>) | undefined;
++        readonly head?: (($: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>) => ReadonlyArray<View.HeadEntry<never>>) | undefined;
+     } & OwnersAreHeadless<SV>): Logic<Name, Props, Model, Msg, Events, Exclude<OwnStepRequirements<UI | U | UR[keyof UR], SR> | Subscription.Requirements<Sub> | QueryServices<L> | SharedRequirements<SR> | ChildRequirements<Ch>, Command.FrameworkService>, L, Sl, SR, Ch>;
+     /**
+      * Finishes a headless component: `parts` in place of `view`. Whoever
+@@ -2126,7 +2126,7 @@ export interface Definition<Name extends string, Props, Model, Msg, Events, V ex
+          */
+         readonly parts: [Sl] extends [never] ? (p: PartsHelper<Msg, Props, V> & QueryHelpers<L> & SharedHelpers<SR> & CollectedHelpers<Rp>, model: Model) => Parts : never;
+         readonly subscriptions?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<Sub | false | null | undefined>) | undefined;
+-        readonly head?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
++        readonly head?: (($: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
+     } & SelfShares<SR, SV>): Headless<Props, Events, Composed.Parts<Parts>, Exclude<OwnStepRequirements<UI | U | UR[keyof UR], SR> | View.PartRequirements<Composed.Parts<Parts>[keyof Composed.Parts<Parts>]> | Composed.Requirements<Parts> | Subscription.Requirements<Sub> | QueryServices<L> | SharedRequirements<SR> | ChildRequirements<Ch>, Command.FrameworkService>, Rcv, ([SV] extends [never] ? never : Shared<Name>) | Composed.Shares<Parts>, SV, Rp, K, Model, Msg, L>;
+     /**
+      * Finishes a headless owner with no parts of its own. The caller's `view`
+@@ -2142,7 +2142,7 @@ export interface Definition<Name extends string, Props, Model, Msg, Events, V ex
+         readonly parts?: never;
+         readonly view?: never;
+         readonly subscriptions?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<Sub | false | null | undefined>) | undefined;
+-        readonly head?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
++        readonly head?: (($: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
+     } & OnlyOwnersOmitParts<Sl, SV> & SelfShares<SR, SV>): Headless<Props, Events, {}, Exclude<OwnStepRequirements<UI | U | UR[keyof UR], SR> | Subscription.Requirements<Sub> | QueryServices<L> | SharedRequirements<SR> | ChildRequirements<Ch>, Command.FrameworkService>, Rcv, Shared<Name>, SV, Rp, K, Model, Msg, L>;
+     /** Finishes the component. */
+     make<UI extends Model | InitStep<Model, Msg, Events, any> = Model, U extends Model | Step<Model, Msg, Events, any, L> = Model, UR extends {
+@@ -2154,7 +2154,7 @@ export interface Definition<Name extends string, Props, Model, Msg, Events, V ex
+         readonly update: (($: Update<Model, Msg, Events, Props, L, Msg, SR, Rp>, msg: Msg) => U) | UpdateRecord<Model, Msg, Events, Props, L, SR, UR, Rp>;
+         readonly view: (h: ViewHelper<Props, Msg, V, L, Sl, SR, Ch>, model: Model) => UV;
+         readonly subscriptions?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<Sub | false | null | undefined>) | undefined;
+-        readonly head?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
++        readonly head?: (($: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
+     } & OwnersAreHeadless<SV> & SelfShares<SR, SV>): Component<Name, Props, Model, Msg, Events, Exclude<OwnStepRequirements<UI | U | UR[keyof UR], SR> | View.Requirements<UV> | Subscription.Requirements<Sub> | QueryServices<L> | SharedRequirements<SR> | ChildRequirements<Ch>, Command.FrameworkService>, V, L, Sl>;
+ }
+ /**
+@@ -2201,7 +2201,7 @@ export interface Hosted<Name extends string, Props, Model, Msg, Events, R, V ext
+     }, UV extends View.Content<Msg, any> = View.Content<Msg, any>, Sub extends Subscription.Subscription<Msg, any> = never>(options: {
+         readonly view: (h: ViewHelper<Props, Msg, V, L, Sl, SR, Ch>, model: Model) => UV;
+         readonly subscriptions?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<Sub | false | null | undefined>) | undefined;
+-        readonly head?: (($: Current<Model, Props, QueryResults<L>>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
++        readonly head?: (($: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>) => ReadonlyArray<View.HeadEntry<V>>) | undefined;
+     } & HostedOption<"init", [
+         keyof HModel
+     ] extends [never] ? false : true, ($: Init<HModel, Msg, Events, Props>) => UI> & HostedOption<"update", [
+diff --git a/dist/ui/Component.js b/dist/ui/Component.js
+index abc89e57bd912edef4a67564da4f5939679ba391..821757407da7c5038622b6fdc3ca0bfdcf371ff0 100644
+--- a/dist/ui/Component.js
++++ b/dist/ui/Component.js
+@@ -973,7 +973,10 @@ const finish = (definition, options) => {
+     head: head === undefined ? undefined : (model, props, results, shared) => head({
+       model,
+       props,
+-      queries: open(model, props, results, shared)
++      queries: open(model, props, results, shared),
++      ...(reads.length > 0 ? {
++        reads: readsOf(shared)
++      } : {})
+     }),
+     elements,
+     layer: undefined,
+diff --git a/src/ui/Component.ts b/src/ui/Component.ts
+index 2c2f681fe97069b452167636cc2850ce320f3371..8bb6386b0b4ab080e63aea7b5c8b784a9d93d33e 100644
+--- a/src/ui/Component.ts
++++ b/src/ui/Component.ts
+@@ -3091,7 +3091,7 @@ export interface Definition<
+           | undefined
+         readonly head?:
+           | ((
+-            $: Current<Model, Props, QueryResults<L>>
++            $: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>
+           ) => ReadonlyArray<View.HeadEntry<never>>)
+           | undefined
+       }
+@@ -3159,7 +3159,7 @@ export interface Definition<
+           | undefined
+         readonly head?:
+           | ((
+-            $: Current<Model, Props, QueryResults<L>>
++            $: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>
+           ) => ReadonlyArray<View.HeadEntry<V>>)
+           | undefined
+       }
+@@ -3221,7 +3221,7 @@ export interface Definition<
+           | undefined
+         readonly head?:
+           | ((
+-            $: Current<Model, Props, QueryResults<L>>
++            $: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>
+           ) => ReadonlyArray<View.HeadEntry<V>>)
+           | undefined
+       }
+@@ -3281,7 +3281,7 @@ export interface Definition<
+           | undefined
+         readonly head?:
+           | ((
+-            $: Current<Model, Props, QueryResults<L>>
++            $: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>
+           ) => ReadonlyArray<View.HeadEntry<V>>)
+           | undefined
+       }
+@@ -3396,7 +3396,7 @@ export interface Hosted<
+           | undefined
+         readonly head?:
+           | ((
+-            $: Current<Model, Props, QueryResults<L>>
++            $: Current<Model, Props, QueryResults<L>> & SharedHelpers<SR>
+           ) => ReadonlyArray<View.HeadEntry<V>>)
+           | undefined
+       }
+@@ -4752,7 +4752,7 @@ const finish = (
+       >)
+       | undefined
+     readonly head?:
+-      | (($: Current<any, any, any>) => ReadonlyArray<unknown>)
++      | (($: Current<any, any, any> & { readonly reads?: SharedRecord }) => ReadonlyArray<unknown>)
+       | undefined
+   }
+ ): Any => {
+@@ -4928,7 +4928,12 @@ const finish = (
+       head: head === undefined
+         ? undefined
+         : (model: unknown, props: unknown, results?: Results, shared?: SharedRecord | SharedLookup) =>
+-          head({ model, props, queries: open(model, props, results, shared) }),
++          head({
++            model,
++            props,
++            queries: open(model, props, results, shared),
++            ...(reads.length > 0 ? { reads: readsOf(shared) } : {})
++          }),
+       elements,
+       layer: undefined,
+       layerKeys: undefined,
