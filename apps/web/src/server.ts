@@ -12,7 +12,7 @@ const ONE_HOUR_IN_SECONDS = 60 * 60;
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
 
 const HashedAssets = HttpStaticServer.layer({
-	cacheControl: `public, max-age=${String(ONE_YEAR_IN_SECONDS)}, immutable`,
+	cacheControl: `public, max-age=${ONE_YEAR_IN_SECONDS.toString()}, immutable`,
 	prefix: "/assets",
 	root: `${CLIENT_DIRECTORY}/assets`,
 });
@@ -24,7 +24,7 @@ const PublicFiles = Layer.effectDiscard(
 		const router = yield* HttpRouter.HttpRouter;
 
 		const serveFile = yield* HttpStaticServer.make({
-			cacheControl: `public, max-age=${String(ONE_HOUR_IN_SECONDS)}`,
+			cacheControl: `public, max-age=${ONE_HOUR_IN_SECONDS.toString()}`,
 			root: CLIENT_DIRECTORY,
 		});
 		const names = yield* fileSystem.readDirectory(CLIENT_DIRECTORY);

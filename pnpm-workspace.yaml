@@ -1,4 +1,4 @@
-# cspell:ignore esbuild, unrs, msgpackr, vitest, subdeps, hono, dedupe, estree, micromark, katex
+# cspell:ignore esbuild, unrs, msgpackr, vitest, subdeps, dedupe, estree, micromark, katex
 packages:
   - apps/*
   - packages/*
@@ -22,7 +22,6 @@ catalog:
   "@fontsource-variable/geist": ^6.0.1
   "@fontsource-variable/geist-mono": ^6.0.1
   "@effect/vitest": ^4.2.2
-  "@hono/node-server": ^2.2.0
   "@lingui/core": ^6.13.0
   "@lingui/babel-plugin-lingui-macro": ^6.13.0
   "@lingui/cli": ^6.13.0
@@ -41,7 +40,6 @@ catalog:
   effect: ^4.2.2
   eslint: ^10.17.0
   fontaine: ^1.1.1
-  hono: ^5.0.6
   tsc-alias: ^1.9.12
   typescript: npm:@typescript/typescript6@^6.0.2
   varlock: ^1.26.0

@@ -221,6 +221,7 @@ export default defineConfig({
 		"unicorn/no-array-callback-reference": "off",
 		"unicorn/no-array-method-this-argument": "off",
 		"unicorn/prefer-native-coercion-functions": "off",
+		"unicorn/prefer-string-coercion": "off",
 		"unicorn/prefer-await": "off",
 		"unicorn/prefer-array-flat": "off",
 		"unicorn/number-literal-case": "off",

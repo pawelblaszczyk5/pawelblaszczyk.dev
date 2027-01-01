@@ -37,6 +37,7 @@
 					"effectSucceedWithUndefined": "error",
 					"effectSucceedWithVoid": "error",
 					"effectTryWithoutCatch": "error",
+					"emptySchemaStructInTool": "error",
 					"errorPayloadShadowsName": "error",
 					"extendsNativeError": "error",
 					"failCauseToConstructor": "error",
@@ -89,11 +90,14 @@
 					"obsoleteMatchImport": "error",
 					"obsoleteSchemaImport": "error",
 					"onExitFailureToOnError": "error",
+					"optionMatchBooleanToPredicate": "error",
+					"optionMatchToCombinator": "error",
 					"optionMatchToFromOption": "error",
 					"outdatedApi": "error",
 					"overriddenSchemaConstructor": "error",
 					"preferBarrelImport": "error",
 					"preferEffectArray": "error",
+					"preferEffectNumber": "error",
 					"preferEffectRecord": "error",
 					"preferEffectString": "error",
 					"preferNamespaceImport": "error",
@@ -144,6 +148,7 @@
 					"unsafeEffectTypeAssertion": "error",
 					"experimentalApiUsage": "off",
 					"lazyEffect": "off",
+					"noStaticLayerOnService": "off",
 					"unstableApiUsage": "off"
 				}
 			}
