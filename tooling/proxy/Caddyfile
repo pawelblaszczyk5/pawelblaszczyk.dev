@@ -1,5 +1,7 @@
 web.pawelblaszczyk.dev.localhost {
-	reverse_proxy localhost:9300
+	reverse_proxy localhost:9300 {
+		header_up X-Real-IP {client_ip}
+	}
 }
 
 devtools.pawelblaszczyk.dev.localhost {

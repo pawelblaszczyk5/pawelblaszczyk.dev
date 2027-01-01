@@ -10,7 +10,7 @@ const restrictImports = (files, restricted) => ({
 			"error",
 			{
 				patterns: restricted.map((directory) => ({
-					group: [`#src/${directory}/*`],
+					regex: `^#src/${directory}/`,
 					message: `Code in ${files[0]} can't depend on ${directory} code; move shared code to src/shared.`,
 				})),
 			},

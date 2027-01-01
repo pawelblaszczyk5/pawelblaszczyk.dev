@@ -8,10 +8,10 @@
 	},
 	"scripts": {
 		"build": "vite build",
-		"dev": "varlock run -- vite dev",
+		"dev": "wait-on tcp:9308 && varlock run -- vite dev",
 		"lint": "eslint",
 		"lint:fix": "eslint --fix",
-		"preview": "NODE_ENV=production varlock run -- node dist/server/server.js",
+		"preview": "wait-on tcp:9308 && NODE_ENV=production varlock run -- node dist/server/server.js",
 		"typecheck": "tsc --build --noEmit"
 	},
 	"dependencies": {
@@ -28,6 +28,7 @@
 		"eslint": "catalog:",
 		"typescript": "catalog:",
 		"varlock": "catalog:",
-		"vite": "catalog:"
+		"vite": "catalog:",
+		"wait-on": "catalog:"
 	}
 }
